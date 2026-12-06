@@ -73,3 +73,16 @@ export function summaryText(
     wickets, boundaries, legal,
   };
 }
+
+/** Template line for the balls after the last completed over (the AI cache covers whole overs only). */
+export function partialText(balls: Ball[], states: MatchState[], from: number, to: number, meta: MatchMeta): string {
+  const win = balls.slice(from + 1, to + 1);
+  const legal = win.filter((b) => b.isLegal).length;
+  const runs = win.reduce((t, b) => t + b.runsBat + b.extras, 0);
+  const w = win.filter((b) => b.wicket).length;
+  const s = states[to];
+  const bat = teamShort(meta.teams[s.inning - 1]);
+  const over = s.ballsLeft === 0 || s.wickets >= 10;
+  const now = over ? '' : s.runsNeeded !== undefined ? ` ${bat} need ${s.runsNeeded} off ${s.ballsLeft}.` : ` ${bat} are ${s.score}/${s.wickets}.`;
+  return `Since then: ${legal} ball${legal === 1 ? '' : 's'}, ${runs} run${runs === 1 ? '' : 's'}${w ? `, ${w} wicket${w === 1 ? '' : 's'}` : ''}.${now}`;
+}

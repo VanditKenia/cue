@@ -7,6 +7,7 @@ import { ScoreTicker } from '../components/ScoreTicker';
 import { StakesLine } from '../components/StakesLine';
 import { BallTimeline } from '../components/BallTimeline';
 import { PulseRing } from '../components/PulseRing';
+import { PitchPanel } from '../three/PitchPanel';
 import { RadarFeed } from '../components/RadarFeed';
 import { Controls } from '../components/Controls';
 import { BottomSheet } from '../components/BottomSheet';
@@ -37,7 +38,7 @@ function Room({ desktop }: { desktop: boolean }) {
     <div className="flex flex-col gap-4">
       <Controls />
       <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr_1fr]">
-        <div className="order-2 flex flex-col gap-4 lg:order-1"><PulseRing /><BallTimeline /></div>
+        <div className="order-2 flex flex-col gap-4 lg:order-1"><PitchPanel /><PulseRing /><BallTimeline /></div>
         <div className="order-1 flex flex-col gap-4 lg:order-2"><ScoreTicker /><StakesLine /></div>
         {desktop && <div className="order-3"><RadarFeed /></div>}
       </div>

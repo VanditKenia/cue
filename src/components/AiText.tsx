@@ -3,11 +3,14 @@ import { EASE } from '../lib/ui';
 
 /** Cross-fades between template and AI text. Only AI-written text carries the ✦ AI marker. */
 export function AiText({ text, ai, className = '' }: { text: string; ai: boolean; className?: string }) {
+  // Old and new text share one grid cell, so they cross-fade without waiting: text stays readable
+  // even when the replay changes it every few hundred ms.
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    <div className="grid">
+      <AnimatePresence initial={false}>
       <motion.p
-        key={text} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-        transition={{ duration: 0.3, ease: EASE }} className={className}
+        key={text} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+        transition={{ duration: 0.22, ease: EASE }} className={className} style={{ gridArea: '1 / 1' }}
       >
         {text}
         {ai && (
@@ -19,6 +22,7 @@ export function AiText({ text, ai, className = '' }: { text: string; ai: boolean
           </span>
         )}
       </motion.p>
-    </AnimatePresence>
+      </AnimatePresence>
+    </div>
   );
 }

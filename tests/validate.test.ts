@@ -51,3 +51,16 @@ describe('validateNarration limits', () => {
     expect(validateNarration('catchup', 'Wickets fell. Runs flowed. Tension rose.', state, facts).ok).toBe(false);
   });
 });
+
+describe('fact consistency', () => {
+  const byeFacts = ['Ball 19.0: JJ Bumrah to RA Jadeja, 4 byes, nothing off the bat', '9 needed off 6 balls'];
+  const wideFacts = ['Ball 2.3: DL Chahar to Q de Kock, wide', '9 needed off 6 balls'];
+  it('rejects text that credits the batter on byes or wides', () => {
+    expect(validate('Jadeja hits four off Bumrah. CSK need 9 off 6.', state, byeFacts).ok).toBe(false);
+    expect(validate('A wide, smashed away by de Kock. CSK need 9 off 6.', state, wideFacts).ok).toBe(false);
+  });
+  it('accepts honest wording, and shot verbs on normal balls', () => {
+    expect(validate('Four byes off Bumrah, nothing off the bat. CSK need 9 off 6.', state, byeFacts).ok).toBe(true);
+    expect(validate('Jadeja hits four off Bumrah.', state, ['Ball 19.0: JJ Bumrah to RA Jadeja, FOUR, 4 runs']).ok).toBe(true);
+  });
+});

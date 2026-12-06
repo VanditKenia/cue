@@ -1,0 +1,66 @@
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { useMatch } from '../store/useMatch';
+import { rise } from '../lib/ui';
+import { PitchFallback } from './PitchFallback';
+import type { SceneArc } from './PitchScene';
+import { arcPoints, shotFor } from './shots';
+import { hasWebGL, SceneBoundary } from './support';
+
+const PitchScene = lazy(() => import('./PitchScene'));
+const KEEP = 6; // arcs on the pitch at once; older ones fade
+
+/** Last six balls as arcs. A freshly bowled ball draws on; seeking shows everything already drawn. */
+function useLiveArcs(): { arcs: SceneArc[]; shakeKey: number } {
+  const balls = useMatch((s) => s.data!.balls);
+  const index = useMatch((s) => s.index);
+  const born = useRef(new Map<number, number>());
+  const prev = useRef(index);
+  const [shakeKey, setShake] = useState(0);
+
+  const tick = index === prev.current + 1;
+  for (let i = Math.max(0, index - KEEP + 1); i <= index; i++) {
+    if (!born.current.has(i)) born.current.set(i, performance.now() - (i === index && tick ? 0 : 10_000));
+  }
+  useEffect(() => {
+    if (tick && balls[index]?.wicket) setShake((k) => k + 1);
+    prev.current = index;
+  }, [index, tick, balls]);
+
+  const arcs = useMemo(() => {
+    const out: SceneArc[] = [];
+    for (let i = Math.max(0, index - KEEP + 1); i <= index; i++) {
+      const shot = shotFor(balls[i], i);
+      out.push({ id: i, shot, points: arcPoints(shot), born: born.current.get(i)!, rank: index - i });
+    }
+    return out;
+  }, [balls, index]);
+  return { arcs, shakeKey };
+}
+
+export function PitchPanel() {
+  const { arcs, shakeKey } = useLiveArcs();
+  const paused = useMatch((s) => !!s.pocket || !!s.reel); // an overlay covers the pitch: stop rendering it
+  const webgl = hasWebGL();
+  const fallback = <PitchFallback arcs={arcs} />;
+
+  return (
+    <motion.section {...rise} className="relative overflow-hidden rounded-[20px] border border-line bg-bg-1" aria-label="Pitch view">
+      <div className="relative aspect-[4/3] w-full bg-bg-0">
+        {webgl ? (
+          <SceneBoundary fallback={fallback}>
+            <Suspense fallback={<div className="absolute inset-0 animate-pulse bg-bg-2" />}>
+              <PitchScene arcs={arcs} shakeKey={shakeKey} paused={paused} />
+            </Suspense>
+          </SceneBoundary>
+        ) : fallback}
+        <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between text-xs">
+          <span className="rounded-full bg-bg-0/70 px-2.5 py-1 text-text-1 backdrop-blur">Illustrative shot map</span>
+          <span className="flex gap-2 rounded-full bg-bg-0/70 px-2.5 py-1 backdrop-blur">
+            <span className="text-four">● four</span><span className="text-six">● six</span><span className="text-wicket">● wicket</span>
+          </span>
+        </div>
+      </div>
+    </motion.section>
+  );
+}

@@ -43,6 +43,16 @@ export function allowedNumbers(state: AiState, facts: string[]): number[] {
   return [...ALWAYS, ...(blob.match(/\d+(?:\.\d+)?/g) ?? []).map(parseFloat)];
 }
 
+// A ball whose facts say bye / leg bye / wide scored nothing off the bat: don't let the text credit a shot.
+const NOT_OFF_BAT = /^Ball .*\b(byes?|leg byes?|wide)\b/i;
+const SHOT = /\b(hit|hits|hitting|smash(?:ed|es)?|drove|drives?|driven|cracks?|cracked|slogs?|slogged|launch(?:es|ed)?|pull(?:s|ed)?|sweeps?|swept|clips?|clipped|flicks?|flicked|blasts?|blasted|whacks?|whacked|lofts?|lofted|smacks?|smacked|punch(?:es|ed)?|off the bat)\b/i;
+
+export function creditsBatterOnExtras(text: string, facts: string[]): boolean {
+  if (!facts.some((f) => NOT_OFF_BAT.test(f))) return false;
+  const cleaned = text.replace(/\b(nothing|none|not|no runs?)\b[^.!?]{0,20}off the bat/gi, '');
+  return SHOT.test(cleaned);
+}
+
 const decimals = (s: string) => s.split('.')[1]?.length ?? 0;
 
 /** A claimed number is fine if it matches an allowed one at the precision it was written (so 12.7 ≈ 12.67). */
@@ -69,6 +79,7 @@ export function validate(text: string, state: AiState, facts: string[]): Verdict
     if (!isAllowed(n, allowed, written)) reasons.push(`number ${n} is not in the state`);
   });
   if (BANNED.test(text)) reasons.push('betting language');
+  if (creditsBatterOnExtras(text, facts)) reasons.push('credits the batter on a bye, leg bye or wide');
   return { ok: reasons.length === 0, reasons };
 }
 
