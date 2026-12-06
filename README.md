@@ -117,10 +117,13 @@ Details of what is derived from the data, and the licence copies that travel wit
 
 The source code is released under the [MIT licence](LICENSE). The match data is a separate work under ODC-By (see above). Fonts are loaded from Fontshare and Google Fonts and keep their own licences.
 
-## Honest limits
+## Limitations
 
-- It replays one real match; it is not connected to a live feed.
-- Win probability comes from a table built from about 1,200 IPL matches. It has not been calibrated out of sample.
-- Alert timing ("~1 min") is what it would be in a live match; the replay runs faster than real time.
-- The `MATCHUP` alert type is not built. There is no landing page, Tension Graph, Ask CUE or real push notifications.
-- The per-IP rate limit in the API route is in memory per serverless instance (best effort, not global).
+- **One historic match, replayed.** It is not connected to a live feed, and alert timing ("~1 min") is what it would be in a live match.
+- **Alerts are heuristic.** The cue score is a weighted mix of leverage, milestones and match phase. Its thresholds were tuned by hand on this match and have not been validated on others. The `MATCHUP` alert type is not built.
+- **Win probability is not calibrated.** It comes from a table built on about 1,200 IPL matches, with no out-of-sample check.
+- **AI text can still be wrong.** The validator checks numbers, length, betting language and byes/wides wording. It cannot check that a name, a claim or the meaning is right. Cached texts were reviewed and validated, but live Gemini text is only validated.
+- **Settings live only in your browser** (localStorage): sensitivity, level, haptics, notifications and the busy state are not synced between devices.
+- **Android gets a title flash, not notifications.** Browser notifications work on desktop only; there is no service worker, so nothing arrives when the tab is closed.
+- **Shot positions are illustrative.** The data has no shot coordinates.
+- The per-IP rate limit in `/api/narrate` is in memory per serverless instance (best effort).

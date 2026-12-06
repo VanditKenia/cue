@@ -49,6 +49,7 @@
 - **Built:** Match Room, keyboard shortcuts, share, background-tab alerts, installable manifest, Cue Radar (5 alert types: milestone, hat-trick, clutch over, collapse risk, final over; "matchup" is not built), Pocket Mode with lock screen, 3D catch-up reel, Stakes Line (3 levels), 3D pitch with illustrative shot map, Gemini route with cache and template fallbacks.
 - **Not built:** landing page, Tension Graph, Ask CUE, real push notifications, a second match, Hindi. Shot positions are illustrative (seeded), not real data.
 - **Replay, not live:** the UI says so.
+- **Limitations to state plainly:** it replays one historic match; alerts are heuristic (hand-tuned on this match, not validated elsewhere); AI text can still contain errors after validation (the validator checks numbers and some wording, not meaning); settings are stored only in the browser; Android gets a tab-title flash, not notifications (no service worker); win probability has not been calibrated out of sample.
 
 ## 6. Word count
 Run on the note body before submitting (PowerShell): paste the note into a file and use `(Get-Content note.txt -Raw).Split(" ").Count`.
