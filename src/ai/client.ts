@@ -10,6 +10,7 @@ let cache: Record<string, string> = {};
 let cacheLoad: Promise<void> | undefined;
 const checked = new Map<string, string | null>(); // key → validated text (or null = rejected)
 let pausedUntil = 0;
+let liveCheck: Promise<boolean> | undefined;
 const recent: number[] = [];
 
 export function loadCache(): Promise<void> {
@@ -33,10 +34,23 @@ export function peek(req: NarrateReq): string | null {
   return cache[req.key] ? accept(req, cache[req.key]) : null;
 }
 
+/**
+ * Asks /api/health once (it always answers 200) whether live AI is configured. Without a key, live calls are skipped,
+ * so the browser console never fills with failed /api/narrate requests.
+ */
+function liveAvailable(): Promise<boolean> {
+  liveCheck ??= fetch('/api/health')
+    .then((r) => r.json())
+    .then((j: { liveAI?: boolean }) => j.liveAI === true)
+    .catch(() => false);
+  return liveCheck;
+}
+
 /** One live call. Returns validated text or null; opens a circuit breaker on rate limits and failures. */
 export async function fetchLive(req: NarrateReq): Promise<string | null> {
   const now = Date.now();
   if (now < pausedUntil) return null;
+  if (!(await liveAvailable())) { pausedUntil = now + 10 * 60_000; return null; }
   while (recent.length && now - recent[0] > 60_000) recent.shift();
   if (recent.length >= MAX_LIVE_PER_MIN) return null;
   recent.push(now);

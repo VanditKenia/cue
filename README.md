@@ -55,6 +55,7 @@ npm run dev          # http://localhost:5173  (no /api route locally: cache and 
 npm run typecheck
 npm test             # Vitest: engine, validator, API route, client fallback, cache, settings
 npm run build
+npm run test:e2e      # Playwright smoke test of the production build at 390 px and 1280 px (needs Google Chrome)
 ```
 
 Useful scripts:

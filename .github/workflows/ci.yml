@@ -26,6 +26,12 @@ jobs:
       - run: npm test        # no GEMINI_API_KEY needed: the API route is tested with a mocked SDK
       - run: npm run build   # also type-checks; produces dist/
 
+      - name: Install Chrome for the smoke test
+        run: npx playwright install --with-deps chrome
+
+      - name: Smoke test (Playwright, 390 px and 1280 px, production build)
+        run: npx playwright test
+
       - name: dist must not contain secrets
         run: |
           if grep -rIl -e "sk-ant" -e "AIza" -e "GEMINI_API_KEY" -e "ANTHROPIC" dist; then
