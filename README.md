@@ -1,10 +1,33 @@
 # CUE: know exactly when to look up
 
-An AI cricket companion for fans who **can't watch every ball** (in a lecture, at work, on a train). It tells you **when to look up**: a heads-up *before* the big moment, not a score after it. When you come back, it replays only what mattered.
+**Know exactly when to look up.**
+
+**Live demo: https://cue-seven-eta.vercel.app**
+
+CUE is a cricket companion for fans who can't watch every ball, and score apps only tell them about the big moment after it happened. CUE watches for you: it rates every upcoming over by how much it could swing the match, sends a heads-up *before* it, and replays only what mattered when you come back. The math (win probability, leverage, alert timing) is tested code; AI only writes the words, and a validator rejects any number that isn't in the match state.
 
 The demo **replays a real match ball by ball** (IPL 2019 Final, from [Cricsheet](https://cricsheet.org), ODC-By). It is a replay, not a live feed, and the UI says so. Shot positions are **illustrative** (seeded, not real data).
 
-> Rule of the build: **the math decides, the AI narrates.** Every number and alert comes from tested engine code in `src/engine/`. The AI only writes words, and a validator rejects any text with a number that isn't in the match state.
+<p>
+  <img src="docs/screenshots/desktop-match-room.png" alt="CUE match room on desktop: score, 3D pitch with shot arcs, stakes line and Cue Radar alerts" width="760"><br>
+  <img src="docs/screenshots/mobile-match-room.png" alt="CUE on a phone" width="180">
+  <img src="docs/screenshots/mobile-cue-radar.png" alt="Cue Radar alerts in the phone bottom sheet" width="180">
+  <img src="docs/screenshots/mobile-pocket-mode.png" alt="Pocket Mode lock screen with a Look up alert" width="180">
+</p>
+
+## Try it in 60 seconds
+
+| Do this | Notice this |
+|---|---|
+| Open the demo and wait about 5 seconds. | The replay starts in the chase, at 15 overs. The score rolls, ball chips pop in, and the 3D pitch fades in with an arc per ball. |
+| Press **16×**. | The match races on. Lime ticks on the scrubber are Cue Radar alerts, and they land *before* the big overs. |
+| Switch the radar to **Everything**, then **Only big**. | The number of alerts changes. Each card says "~1 min in a live match" and **why this cue** fired. |
+| Switch **Casual** to **Nerd**. | The stakes line changes level. Win probability and leverage appear only in Nerd. Text written by AI carries a **✦ AI** tag. |
+| Press **I'm busy** (or `B`) and wait about 10 seconds. | A phone lock screen. Alerts arrive as notifications, ahead of the big moments. |
+| Press **I'm back**. | A short 3D catch-up reel of only the key balls, then a summary and a tension line. |
+| Drag the scrubber to the final over. | The final-over alert fires before over 20 starts. |
+
+Keyboard (desktop): `B` busy / back, `Space` play / pause, `?` shortcuts sheet.
 
 ## Features
 
