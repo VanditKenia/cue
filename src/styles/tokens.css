@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+:root {
+  --bg-0: #05070B;
+  --bg-1: #0B0F17;
+  --bg-2: #121826;
+  --line: rgba(255, 255, 255, 0.08);
+  --text-0: #F2F5FA;
+  --text-1: #A7B0C0;
+  --text-2: #5D6678;
+
+  --cue: #C6FF3D;
+  --flood: #E8F1FF;
+  --amber: #FFB020;
+  --wicket: #FF4D5E;
+  --six: #7C5CFF;
+  --four: #2EC5FF;
+  --pitch: #1E3A2A;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-line: var(--line);
+  --color-text-0: var(--text-0);
+  --color-text-1: var(--text-1);
+  --color-text-2: var(--text-2);
+  --color-cue: var(--cue);
+  --color-flood: var(--flood);
+  --color-amber: var(--amber);
+  --color-wicket: var(--wicket);
+  --color-six: var(--six);
+  --color-four: var(--four);
+  --font-display: 'Clash Display', system-ui, sans-serif;
+  --font-sans: 'General Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html, body { background: var(--bg-0); color: var(--text-0); font-family: var(--font-sans); }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
