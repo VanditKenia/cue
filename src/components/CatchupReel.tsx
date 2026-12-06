@@ -57,7 +57,7 @@ export function CatchupReel({ reel }: { reel: Reel }) {
         </div>
         <div className="mt-3 flex justify-between text-xs text-text-2">
           <span>Catch-up · replay of a real match</span>
-          <button onClick={(e) => { e.stopPropagation(); closeReel(); }} className="text-text-1 underline">Skip</button>
+          <button onClick={(e) => { e.stopPropagation(); closeReel(); }} className="min-h-11 px-2 text-text-1 underline">Skip</button>
         </div>
 
         <div className="relative flex flex-1 flex-col justify-center gap-3 py-4">

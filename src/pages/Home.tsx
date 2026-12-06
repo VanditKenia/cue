@@ -13,6 +13,7 @@ import { Controls } from '../components/Controls';
 import { BottomSheet } from '../components/BottomSheet';
 import { LockScreen } from '../components/LockScreen';
 import { CatchupReel } from '../components/CatchupReel';
+import { CoachMark } from '../components/CoachMark';
 
 function Glow() {
   const t = useMatch((s) => s.states[Math.max(s.index, 0)]?.tension ?? 0);
@@ -40,7 +41,7 @@ function Room({ desktop }: { desktop: boolean }) {
       <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr_1fr]">
         <div className="order-2 flex flex-col gap-4 lg:order-1"><PitchPanel /><PulseRing /><BallTimeline /></div>
         <div className="order-1 flex flex-col gap-4 lg:order-2"><ScoreTicker /><StakesLine /></div>
-        {desktop && <div className="order-3"><RadarFeed /></div>}
+        {desktop && <div className="order-3" data-coach="radar"><RadarFeed /></div>}
       </div>
     </div>
   );
@@ -67,6 +68,7 @@ export function Home() {
         ) : status === 'ready' ? <Room desktop={desktop} /> : <Skeleton />}
       </main>
       {status === 'ready' && !desktop && !pocket && !reel && <BottomSheet />}
+      {status === 'ready' && !pocket && !reel && <CoachMark />}
       <AnimatePresence>{pocket && <LockScreen key="lock" from={pocket.from} />}</AnimatePresence>
       <AnimatePresence>{reel && <CatchupReel key="reel" reel={reel} />}</AnimatePresence>
     </MotionConfig>

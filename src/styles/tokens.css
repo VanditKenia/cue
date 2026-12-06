@@ -7,7 +7,7 @@
   --line: rgba(255, 255, 255, 0.08);
   --text-0: #F2F5FA;
   --text-1: #A7B0C0;
-  --text-2: #5D6678;
+  --text-2: #7A8498;      /* lifted from #5D6678 for WCAG AA (4.7:1 on panels) */
 
   --cue: #C6FF3D;
   --flood: #E8F1FF;

@@ -11,7 +11,7 @@ export function BottomSheet() {
 
   return (
     <motion.div
-      initial={{ y: 80 }} animate={{ y: 0, height: open ? '75vh' : 76 }}
+      data-coach="radar" initial={{ y: 80 }} animate={{ y: 0, height: open ? '75vh' : 76 }}
       transition={{ duration: 0.5, ease: EASE }}
       className="fixed inset-x-0 bottom-0 z-30 overflow-hidden rounded-t-[20px] border-t border-line bg-bg-1/95 backdrop-blur"
     >

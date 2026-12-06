@@ -1,4 +1,6 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useHint } from '../lib/hint';
 import { useMatch } from '../store/useMatch';
 import { rise } from '../lib/ui';
 import type { Speed } from '../engine/replay';
@@ -54,11 +56,35 @@ export function PlayButton() {
 
 export function BusyButton() {
   const goBusy = useMatch((s) => s.goBusy);
+  const hintActive = useHint((s) => s.active);
+  const hintDone = useHint((s) => s.done);
+  const reduce = useReducedMotion();
+  const [pulse, setPulse] = useState(false);
+  // First visit: after 6 s, a gentle lime pulse nudges the fan towards Pocket Mode (a Radar moment).
+  useEffect(() => {
+    if (!hintActive) { setPulse(false); return; }
+    const t = setTimeout(() => setPulse(true), 6000);
+    return () => clearTimeout(t);
+  }, [hintActive]);
+
   return (
     <motion.button
-      layoutId="pocket" style={{ borderRadius: 999 }} onClick={goBusy}
-      className="border border-line bg-bg-2 px-5 py-2.5 text-sm font-medium text-text-0"
+      layoutId="pocket" style={{ borderRadius: 999 }} data-coach="busy"
+      onClick={() => { hintDone(); goBusy(); }}
+      className="relative min-h-11 border border-line bg-bg-2 px-5 py-2.5 text-sm font-medium text-text-0"
     >
+      {pulse && (
+        <motion.span
+          aria-hidden className="pointer-events-none absolute inset-0 rounded-full"
+          animate={reduce ? { boxShadow: '0 0 0 3px color-mix(in srgb, var(--cue) 50%, transparent)' } : {
+            boxShadow: [
+              '0 0 0 0 color-mix(in srgb, var(--cue) 55%, transparent)',
+              '0 0 0 10px color-mix(in srgb, var(--cue) 0%, transparent)',
+            ],
+          }}
+          transition={{ duration: 1.8, repeat: reduce ? 0 : Infinity, ease: 'easeOut' }}
+        />
+      )}
       I'm busy 📚
     </motion.button>
   );

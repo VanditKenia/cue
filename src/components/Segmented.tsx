@@ -13,7 +13,7 @@ export function Segmented<T extends string | number>(props: {
         return (
           <button
             key={o.value} role="radio" aria-checked={active} onClick={() => props.onChange(o.value)}
-            className={`relative rounded-full px-3 py-1.5 text-sm transition-colors ${active ? 'text-text-0' : 'text-text-2 hover:text-text-1'}`}
+            className={`relative min-h-10 rounded-full px-3 py-1.5 text-sm transition-colors ${active ? 'text-text-0' : 'text-text-2 hover:text-text-1'}`}
           >
             {active && (
               <motion.span
