@@ -72,6 +72,7 @@ export function CatchupReel({ reel }: { reel: Reel }) {
               >
                 <p className="text-sm text-text-1">While you were away</p>
                 <AiText text={narrated.text} ai={narrated.ai} className="mt-2 font-display text-[28px] leading-tight tracking-tight" />
+                {narrated.offline && <p className="mt-2 text-xs text-text-2">offline summary</p>}
                 {tail && <p className="mt-3 text-sm text-text-1">{tail}</p>}
                 {reel.message && <p className="mt-3 text-sm text-text-2">{reel.message}</p>}
                 <div className="mt-6"><Sparkline values={away} /></div>

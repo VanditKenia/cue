@@ -10,7 +10,7 @@
 >
 > **AI:** Math decides, AI narrates. Live text comes from Google Gemini (`gemini-3.5-flash-lite`) through a serverless route, key server-side. 377 cached texts were written offline with Claude Code. A validator rejects any number not in the match state; templates are the fallback. 18 tests pass, and a replay check of 4,598 texts found 0 contradictions. Built with Claude Code, React Three Fiber and Vercel; the demo replays a real IPL final.
 
-(Currently about 175 words including the placeholder sentence; re-count after you fill it in, see §6.)
+(Currently about 195 words including the placeholder sentence, so it is tight: re-count after you fill it in, see §6.)
 
 ## 2. Demo script (60–90 s video, or for the interview)
 1. **0–10 s** Header and Match Room: "Most fans can't watch every ball. CUE tells you when to look up."
