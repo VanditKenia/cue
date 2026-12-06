@@ -36,6 +36,8 @@ vercel --prod
 
 ## Check the live call after deploying
 
+0. Quick check first: open `https://YOUR-APP.vercel.app/api/health`. It should return `{"status":"ok","liveAI":true,"model":"gemini-3.5-flash-lite"}`. `liveAI:false` means `GEMINI_API_KEY` is not set for this environment (or you haven't redeployed). It never shows the key.
+
 1. Call the function directly (PowerShell). Replace the URL:
 
    ```

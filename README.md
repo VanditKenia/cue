@@ -70,7 +70,7 @@ To run the real `/api/narrate` function locally: `vercel env pull .env.local && 
 
 ## Deploy (Vercel)
 
-Short version: import the repo in Vercel (Vite is detected), add the environment variables below for **Production and Preview**, deploy. Step-by-step with checks for the live call: **[docs/07_DEPLOY.md](docs/07_DEPLOY.md)**.
+Short version: import the repo in Vercel (Vite is detected), add the environment variables below for **Production and Preview**, deploy. Step-by-step with checks for the live call: **[docs/07_DEPLOY.md](docs/07_DEPLOY.md)**. After deploying, `GET /api/health` returns `{"status":"ok","liveAI":true|false,"model":"…"}` (whether a key is set, never the key).
 
 ## Environment variables
 
@@ -122,7 +122,7 @@ The source code is released under the [MIT licence](LICENSE). The match data is 
 - **One historic match, replayed.** It is not connected to a live feed, and alert timing ("~1 min") is what it would be in a live match.
 - **Alerts are heuristic.** The cue score is a weighted mix of leverage, milestones and match phase. Its thresholds were tuned by hand on this match and have not been validated on others. The `MATCHUP` alert type is not built.
 - **Win probability is not calibrated.** It comes from a table built on about 1,200 IPL matches, with no out-of-sample check.
-- **AI text can still be wrong.** The validator checks numbers, length, betting language and byes/wides wording. It cannot check that a name, a claim or the meaning is right. Cached texts were reviewed and validated, but live Gemini text is only validated.
+- **AI text can still be wrong.** The validator checks numbers, length, betting language and byes/wides wording. It cannot check that a name, a claim or the meaning is right. The cached texts were written offline and all pass the validator; live Gemini text is only validated.
 - **Settings live only in your browser** (localStorage): sensitivity, level, haptics, notifications and the busy state are not synced between devices.
 - **Android gets a title flash, not notifications.** Browser notifications work on desktop only; there is no service worker, so nothing arrives when the tab is closed.
 - **Shot positions are illustrative.** The data has no shot coordinates.
