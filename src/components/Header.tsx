@@ -1,23 +1,25 @@
-import { lazy, Suspense, useRef } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { hasWebGL, SceneBoundary } from '../three/support';
 import { useWhenIdle } from '../lib/idle';
 import { useInView, usePageVisible } from '../lib/useVisibility';
 import { useUi } from '../lib/useUi';
+import { HERO_3D_START_DELAY_MS } from '../lib/uiConfig';
 import { ShareButton } from './ShareButton';
 
 const HeroBall = lazy(() => import('../three/HeroBall'));
 
 export function Header() {
   // Decorative 3D starts well after first paint (and after the pitch scene), and stops when off screen or hidden.
-  const idle = useWhenIdle({ delay: 1500, timeout: 4000 });
+  const idle = useWhenIdle({ delay: HERO_3D_START_DELAY_MS, timeout: 6000 });
+  const [ready, setReady] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const inView = useInView(wrap);
   const pageVisible = usePageVisible();
   return (
     <header className="rise-in relative mb-6">
-      <div ref={wrap} className="pointer-events-none absolute -top-6 left-0 h-36 w-72 opacity-80" aria-hidden>
+      <div ref={wrap} className={`pointer-events-none absolute -top-6 left-0 h-36 w-72 transition-opacity duration-700 motion-reduce:transition-none ${ready ? 'opacity-80' : 'opacity-0'}`} aria-hidden>
         {idle && hasWebGL() && (
-          <SceneBoundary fallback={null}><Suspense fallback={null}><HeroBall active={inView && pageVisible} /></Suspense></SceneBoundary>
+          <SceneBoundary fallback={null}><Suspense fallback={null}><HeroBall active={inView && pageVisible} onReady={() => setReady(true)} /></Suspense></SceneBoundary>
         )}
       </div>
       <div className="absolute right-0 top-0 z-10 flex items-center gap-2">

@@ -12,6 +12,8 @@ import { RadarFeed } from '../components/RadarFeed';
 import { Controls } from '../components/Controls';
 import { BottomSheet } from '../components/BottomSheet';
 import { whenIdle } from '../lib/idle';
+import { PREFETCH_PANELS_DELAY_MS, PREFETCH_REEL_DELAY_MS } from '../lib/uiConfig';
+import { LockFallback, ReelFallback, SheetFallback } from '../components/LazyFallbacks';
 import { useHint } from '../lib/hint';
 import { useUi } from '../lib/useUi';
 import { LiveAnnouncer } from '../components/LiveAnnouncer';
@@ -67,17 +69,21 @@ export function Home() {
   const sheetOpen = useUi((s) => s.shortcuts);
   const [sheetMounted, setSheetMounted] = useState(false);
   useEffect(() => { if (sheetOpen) setSheetMounted(true); }, [sheetOpen]);
+  // Main actions first: the lock screen is what "I'm busy" opens, so it is fetched as soon as the page is idle.
   useEffect(() => whenIdle(() => {
     void import('../components/LockScreen');
     void import('../components/CatchupReel');
-  }, { delay: 3500, timeout: 8000 }), []);
+    void import('../components/ShortcutsSheet');
+    void import('../components/CoachMark');
+  }, { delay: PREFETCH_PANELS_DELAY_MS, timeout: 6000 }), []);
+  useEffect(() => whenIdle(() => { void import('gsap'); void import('../three/ReelStage'); }, { delay: PREFETCH_REEL_DELAY_MS, timeout: 10000 }), []);
 
   return (
     <MotionConfig reducedMotion="user">
       <Glow />
       <LiveAnnouncer />
       <Toast />
-      {sheetMounted && <Suspense fallback={null}><ShortcutsSheet /></Suspense>}
+      {sheetMounted && <Suspense fallback={<SheetFallback />}><ShortcutsSheet /></Suspense>}
       <main className="relative z-10 mx-auto max-w-[1280px] px-4 pb-28 pt-8 lg:px-8">
         <Header />
         {status === 'error' ? (
@@ -89,8 +95,8 @@ export function Home() {
       </main>
       {status === 'ready' && !desktop && !pocket && !reel && <BottomSheet />}
       {status === 'ready' && hintActive && !pocket && !reel && <Suspense fallback={null}><CoachMark /></Suspense>}
-      <AnimatePresence>{pocket && <Suspense key="lock" fallback={null}><LockScreen from={pocket.from} /></Suspense>}</AnimatePresence>
-      <AnimatePresence>{reel && <Suspense key="reel" fallback={null}><CatchupReel reel={reel} /></Suspense>}</AnimatePresence>
+      <AnimatePresence>{pocket && <Suspense key="lock" fallback={<LockFallback />}><LockScreen from={pocket.from} /></Suspense>}</AnimatePresence>
+      <AnimatePresence>{reel && <Suspense key="reel" fallback={<ReelFallback />}><CatchupReel reel={reel} /></Suspense>}</AnimatePresence>
     </MotionConfig>
   );
 }

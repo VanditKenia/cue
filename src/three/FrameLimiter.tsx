@@ -3,23 +3,18 @@ import { useThree } from '@react-three/fiber';
 
 /**
  * Drives a `frameloop="never"` canvas at a capped frame rate, and stops completely while `active` is false
- * (tab hidden, scene offscreen, an overlay on top).
- * The first frame waits for `compileAsync`, so shaders compile in parallel off the main thread instead of
- * as one long blocking task. One frame is always drawn so the canvas is never blank.
+ * (tab hidden, scene offscreen, an overlay on top). One frame is always drawn right after mount so the canvas
+ * is never blank, and `onFirstFrame` lets the page cross-fade from the poster.
+ * (three's compileAsync was tried here and removed: it can throw from its own timer on some scenes.)
  */
-export function FrameLimiter({ active, fps = 30 }: { active: boolean; fps?: number }) {
+export function FrameLimiter({ active, fps = 30, onFirstFrame }: { active: boolean; fps?: number; onFirstFrame?: () => void }) {
   const advance = useThree((s) => s.advance);
-  const gl = useThree((s) => s.gl);
-  const scene = useThree((s) => s.scene);
-  const camera = useThree((s) => s.camera);
 
   useEffect(() => {
-    let dead = false;
-    const first = () => { if (!dead) setTimeout(() => { if (!dead) advance(performance.now() / 1000); }, 0); };
-    const compiled = typeof gl.compileAsync === 'function' ? gl.compileAsync(scene, camera) : Promise.resolve();
-    compiled.catch(() => undefined).then(first);
-    return () => { dead = true; };
-  }, [advance, gl, scene, camera]);
+    const t = setTimeout(() => { advance(performance.now() / 1000); onFirstFrame?.(); }, 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- onFirstFrame is called once, from this mount
+  }, [advance]);
 
   useEffect(() => {
     if (!active) return;

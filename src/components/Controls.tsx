@@ -42,13 +42,16 @@ export function Scrubber() {
 
 export function PlayButton() {
   const playing = useMatch((s) => s.playing);
+  const starting = useMatch((s) => s.starting);
   const toggle = useMatch((s) => s.toggle);
+  // While the replay waits for idle it already shows the pause icon (the state it is about to be in), so nothing flickers.
   return (
     <button
-      onClick={toggle} aria-label={playing ? 'Pause replay' : 'Play replay'}
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-bg-1 text-text-0"
+      onClick={toggle} aria-label={starting ? 'Starting replay' : playing ? 'Pause replay' : 'Play replay'}
+      aria-busy={starting} disabled={starting}
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-bg-1 text-text-0 disabled:cursor-progress"
     >
-      {playing ? '❚❚' : '▶'}
+      {playing || starting ? '❚❚' : '▶'}
     </button>
   );
 }

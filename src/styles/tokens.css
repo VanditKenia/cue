@@ -122,3 +122,15 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--flood); out
   100% { box-shadow: 0 0 6px color-mix(in srgb, var(--cue) 55%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) { .radar-glow { animation: none; box-shadow: 0 0 6px color-mix(in srgb, var(--cue) 55%, transparent); } }
+
+/* Static stand-in for the 3D pitch: painted from first paint, so the panel never looks empty while three.js loads. */
+.pitch-poster { position: absolute; inset: 0; overflow: hidden; background: var(--bg-0); }
+.pitch-poster::before {
+  content: ''; position: absolute; left: 7%; right: 7%; top: 24%; bottom: 10%; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--pitch) 88%, var(--flood)) 0%, var(--pitch) 62%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--flood) 40%, transparent), 0 0 60px color-mix(in srgb, var(--pitch) 60%, transparent);
+}
+.pitch-poster::after {
+  content: ''; position: absolute; left: 47%; top: 31%; width: 6%; height: 46%; border-radius: 2px;
+  background: color-mix(in srgb, var(--pitch) 72%, var(--flood)); transform: rotate(-24deg);
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useHint } from '../lib/hint';
 import { useWhenIdle } from '../lib/idle';
+import { TOUR_START_DELAY_MS } from '../lib/uiConfig';
 import { useUi } from '../lib/useUi';
 import { EASE } from '../lib/ui';
 
@@ -23,7 +24,7 @@ export function CoachMark() {
   const active = useHint((s) => s.active);
   const done = useHint((s) => s.done);
   const [step, setStep] = useState(0);
-  const idle = useWhenIdle({ delay: 1200, timeout: 4000 }); // the tour never competes with first paint
+  const idle = useWhenIdle({ delay: TOUR_START_DELAY_MS, timeout: 4000 }); // the tour never competes with first paint
   const [box, setBox] = useState<Box | null>(null);
   const sheetOpen = useUi((s) => s.shortcuts);
   const ready = idle && active;

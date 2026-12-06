@@ -18,6 +18,7 @@ type Store = {
   alerts: Alert[];
   index: number; // last ball played, -1 = none
   playing: boolean;
+  starting: boolean; // replay is about to start (waits for browser idle); the UI already shows it as playing
   speed: Speed;
   level: Level;
   sensitivity: Sensitivity;
@@ -44,7 +45,7 @@ let replay: Replay | undefined;
 let resumeAfterReel = false;
 
 export const useMatch = create<Store>((set, get) => ({
-  status: 'idle', states: [], alerts: [], index: -1, playing: false, speed: 4,
+  status: 'idle', states: [], alerts: [], index: -1, playing: false, starting: false, speed: 4,
   level: saved.level ?? 'regular', sensitivity: saved.sensitivity ?? 'balanced', pocket: null, reel: null,
   haptics: saved.haptics ?? true, notify: saved.notify ?? false, announcement: null,
 
@@ -65,14 +66,14 @@ export const useMatch = create<Store>((set, get) => ({
         },
         () => set({ playing: false }),
       );
-      set({ status: 'ready', data, states, alerts });
+      set({ status: 'ready', data, states, alerts, starting: true });
       // Default demo moment: innings 2, 15.0 overs, 4x.
       const firstOf15 = data.balls.findIndex((b) => b.inning === 2 && b.over === 15);
       replay.seek(firstOf15 - 1);
       get().setSpeed(4);
       // The replay ticks (and re-renders the room every few hundred ms) only once the page is idle,
       // so first paint and hydration are never competing with it.
-      whenIdle(() => { replay?.play(); set({ playing: !!replay?.playing }); }, { timeout: 1500 });
+      whenIdle(() => { replay?.play(); set({ playing: !!replay?.playing, starting: false }); }, { timeout: 1500 });
       if (saved.busy) set({ pocket: { from: get().index } }); // reloaded while busy: back to the lock screen
     } catch {
       set({ status: 'error' });
@@ -80,7 +81,7 @@ export const useMatch = create<Store>((set, get) => ({
   },
 
   toggle() {
-    if (!replay) return;
+    if (!replay || get().starting) return;
     if (replay.playing) replay.pause(); else replay.play();
     set({ playing: replay.playing });
   },

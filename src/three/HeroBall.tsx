@@ -32,7 +32,7 @@ function Ball({ born, still }: { born: number; still: boolean }) {
 }
 
 /** Small looping ball on a glowing arc, behind the wordmark. Light: no postprocessing, DPR 1. */
-export default function HeroBall({ active }: { active: boolean }) {
+export default function HeroBall({ active, onReady }: { active: boolean; onReady?: () => void }) {
   const reduce = useReducedMotion() ?? false;
   const [born, setBorn] = useState(() => performance.now());
   const color = useMemo(() => cssColor('--four'), []);
@@ -43,8 +43,8 @@ export default function HeroBall({ active }: { active: boolean }) {
   }, [reduce]);
 
   return (
-    <Canvas dpr={1} camera={{ fov: 30, position: [0, 0, 16] }} gl={{ alpha: true, antialias: true }} frameloop={reduce ? 'demand' : 'never'}>
-      {!reduce && <FrameLimiter active={active} fps={24} />}
+    <Canvas dpr={1} camera={{ fov: 30, position: [0, 0, 16] }} gl={{ alpha: true, antialias: true }} frameloop="never">
+      <FrameLimiter active={active && !reduce} fps={24} onFirstFrame={onReady} />
       <Arc key={born} points={POINTS} color={color} born={reduce ? 0 : born} duration={DURATION} opacity={0.55} segments={28} radius={0.05} />
       <Ball key={`b${born}`} born={born} still={reduce} />
     </Canvas>
