@@ -1,0 +1,14 @@
+Source and licence of the match data in this folder
+===================================================
+
+ipl2019-final.json is the IPL 2019 Final (Mumbai Indians v Chennai Super Kings,
+12 May 2019, Hyderabad) converted from Cricsheet's ball-by-ball JSON
+(Cricsheet match id 1181768) by scripts/convert-cricsheet.ts.
+
+Contains information from Cricsheet (https://cricsheet.org), which is made
+available under the ODC Attribution License
+(https://opendatacommons.org/licenses/by/1-0/).
+
+A copy of the licence text is in ODC-By-LICENSE.txt in this folder.
+This file is a Derivative Database: it is a restructured subset of the
+original (one match, flattened to a list of balls). Details: docs/DATA.md.

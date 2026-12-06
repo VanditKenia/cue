@@ -2,7 +2,7 @@
 
 An AI cricket companion for fans who **can't watch every ball** (in a lecture, at work, on a train). It tells you **when to look up**: a heads-up *before* the big moment, not a score after it. When you come back, it replays only what mattered.
 
-The demo **replays a real match ball by ball** (IPL 2019 Final, from [Cricsheet](https://cricsheet.org)). It is a replay, not a live feed, and the UI says so. Shot positions are **illustrative** (seeded, not real data).
+The demo **replays a real match ball by ball** (IPL 2019 Final, from [Cricsheet](https://cricsheet.org), ODC-By). It is a replay, not a live feed, and the UI says so. Shot positions are **illustrative** (seeded, not real data).
 
 > Rule of the build: **the math decides, the AI narrates.** Every number and alert comes from tested engine code in `src/engine/`. The AI only writes words, and a validator rejects any text with a number that isn't in the match state.
 
@@ -81,6 +81,18 @@ Stack: Vite, React 18, TypeScript (strict), Tailwind, Framer Motion, GSAP, Zusta
 - Entrance animations, the tension pulse and the background glow are CSS (no per-frame JavaScript). Framer Motion `layout` is used only where it is needed, so replay ticks don't re-measure the page.
 - Fonts are declared in `src/styles/tokens.css` and preloaded from `index.html` (no render-blocking font stylesheet requests). Fontshare's CSS API returns the wrong family when two families are requested together, which is why the files are declared directly.
 - Panels not needed for the first screen (lock screen, catch-up reel, tour, shortcuts sheet, debug page) are separate chunks.
+
+## Data and credits
+
+Ball-by-ball data: **[Cricsheet](https://cricsheet.org)** (IPL 2019 Final, match 1181768, plus about 1,200 other IPL matches for the win-probability table).
+
+> Contains information from Cricsheet (https://cricsheet.org), which is made available under the [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/).
+
+Details of what is derived from the data, and the licence copies that travel with it, are in [`docs/DATA.md`](docs/DATA.md). Cricsheet, the IPL and the teams do not endorse this project; there are no team or league logos.
+
+## Licence
+
+The source code is released under the [MIT licence](LICENSE). The match data is a separate work under ODC-By (see above). Fonts are loaded from Fontshare and Google Fonts and keep their own licences.
 
 ## Honest limits
 
