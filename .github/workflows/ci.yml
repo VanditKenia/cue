@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # package.json "engines" is ">=20.19.0"; 22 is the current LTS and satisfies it.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test        # no GEMINI_API_KEY needed: the API route is tested with a mocked SDK
+      - run: npm run build   # also type-checks; produces dist/
+
+      - name: dist must not contain secrets
+        run: |
+          if grep -rIl -e "sk-ant" -e "AIza" -e "GEMINI_API_KEY" -e "ANTHROPIC" dist; then
+            echo "A secret-looking string is in dist/"; exit 1
+          fi
