@@ -34,3 +34,18 @@ export function useWhenIdle(opts?: Opts): boolean {
   useEffect(() => whenIdle(() => setReady(true), opts), []);
   return ready;
 }
+
+/**
+ * Staged mounting: returns 1, then 2, 3, ... up to `stages`, one stage per frame (after the browser has painted).
+ * Components render once `stage >= n`. This splits one big render/layout task into several short ones.
+ */
+export function useStagedMount(stages: number): number {
+  const [stage, setStage] = useState(1);
+  useEffect(() => {
+    if (stage >= stages) return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const raf = requestAnimationFrame(() => { t = setTimeout(() => setStage((s) => s + 1), 0); }); // rAF = before paint, timeout = after
+    return () => { cancelAnimationFrame(raf); clearTimeout(t); };
+  }, [stage, stages]);
+  return stage;
+}

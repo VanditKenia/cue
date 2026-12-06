@@ -11,7 +11,7 @@ import { PitchPanel } from '../three/PitchPanel';
 import { RadarFeed } from '../components/RadarFeed';
 import { Controls } from '../components/Controls';
 import { BottomSheet } from '../components/BottomSheet';
-import { whenIdle } from '../lib/idle';
+import { useStagedMount, whenIdle } from '../lib/idle';
 import { PREFETCH_PANELS_DELAY_MS, PREFETCH_REEL_DELAY_MS } from '../lib/uiConfig';
 import { LockFallback, ReelFallback, SheetFallback } from '../components/LazyFallbacks';
 import { useHint } from '../lib/hint';
@@ -44,14 +44,15 @@ function Skeleton() {
   );
 }
 
-function Room({ desktop }: { desktop: boolean }) {
+function Room({ desktop, stage }: { desktop: boolean; stage: number }) {
+  // Stage 1: controls, scoreboard, stakes (first screen). Stage 2: pitch, pulse, timeline. Stage 3: radar.
   return (
     <div className="flex flex-col gap-4">
       <Controls />
       <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr_1fr]">
-        <div className="order-2 flex flex-col gap-4 lg:order-1"><PitchPanel /><PulseRing /><BallTimeline /></div>
+        <div className="order-2 flex flex-col gap-4 lg:order-1">{stage >= 2 && <><PitchPanel /><PulseRing /><BallTimeline /></>}</div>
         <div className="order-1 flex flex-col gap-4 lg:order-2"><ScoreTicker /><StakesLine /></div>
-        {desktop && <div className="order-3" data-coach="radar"><RadarFeed /></div>}
+        {desktop && stage >= 3 && <div className="order-3" data-coach="radar"><RadarFeed /></div>}
       </div>
     </div>
   );
@@ -63,6 +64,7 @@ export function Home() {
   const pocket = useMatch((s) => s.pocket);
   const reel = useMatch((s) => s.reel);
   const desktop = useMediaQuery('(min-width: 1024px)');
+  const stage = useStagedMount(3);
   useEffect(() => { void load(); }, [load]);
   useShortcuts(desktop);
   const hintActive = useHint((s) => s.active);
@@ -91,9 +93,9 @@ export function Home() {
             Couldn't load the match file.{' '}
             <button className="underline" onClick={() => { useMatch.setState({ status: 'idle' }); void load(); }}>Try again</button>
           </div>
-        ) : status === 'ready' ? <Room desktop={desktop} /> : <Skeleton />}
+        ) : status === 'ready' ? <Room desktop={desktop} stage={stage} /> : <Skeleton />}
       </main>
-      {status === 'ready' && !desktop && !pocket && !reel && <BottomSheet />}
+      {status === 'ready' && stage >= 3 && !desktop && !pocket && !reel && <BottomSheet />}
       {status === 'ready' && hintActive && !pocket && !reel && <Suspense fallback={null}><CoachMark /></Suspense>}
       <AnimatePresence>{pocket && <Suspense key="lock" fallback={<LockFallback />}><LockScreen from={pocket.from} /></Suspense>}</AnimatePresence>
       <AnimatePresence>{reel && <Suspense key="reel" fallback={<ReelFallback />}><CatchupReel reel={reel} /></Suspense>}</AnimatePresence>
