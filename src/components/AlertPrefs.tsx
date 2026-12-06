@@ -34,7 +34,7 @@ export function AlertPrefs() {
 
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label="Alert preferences">
-      {'vibrate' in navigator && <Switch label="Haptics" on={haptics} onClick={() => setHaptics(!haptics)} />}
+      {'vibrate' in navigator && navigator.maxTouchPoints > 0 && <Switch label="Haptics" on={haptics} onClick={() => setHaptics(!haptics)} />}
       {canNotify() && <Switch label="Notify when tab is hidden" on={notify} onClick={() => void toggleNotify()} />}
     </div>
   );

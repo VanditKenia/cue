@@ -12,7 +12,7 @@ export function useShortcuts(enabled: boolean) {
     if (!enabled) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const t = e.target as HTMLElement | null;
+      const t = e.target instanceof Element ? e.target : null;
       if (t?.closest(TYPING)) return;
       const ui = useUi.getState();
       if (e.key === 'Escape') { if (ui.shortcuts) ui.setShortcuts(false); return; }

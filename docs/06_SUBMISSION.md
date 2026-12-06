@@ -8,7 +8,7 @@
 >
 > **The solution:** CUE predicts *attention*, not results. Cue Radar scores each upcoming over for leverage (from baseball's Leverage Index), milestones and match phase, then alerts you first: "Look up in ~1 min, final over, 9 needed." In Pocket Mode, "I'm back" replays only the key balls on a 3D pitch, with a short summary. A Stakes Line explains why each ball matters, at three knowledge levels.
 >
-> **AI:** Math decides, AI narrates. Live text comes from Google Gemini (`gemini-3.5-flash-lite`) through a serverless route, key server-side. 377 cached texts were written offline with Claude Code. A validator rejects any number not in the match state; templates are the fallback. 18 tests pass, and a replay check of 4,598 texts found 0 contradictions. Built with Claude Code, React Three Fiber and Vercel; the demo replays a real IPL final.
+> **AI:** Math decides, AI narrates. Live text comes from Google Gemini (`gemini-3.5-flash-lite`) through a serverless route, key server-side. 377 cached texts were written offline with Claude Code. A validator rejects any number not in the match state; templates are the fallback. 34 tests pass, and a replay check of 4,598 texts found 0 contradictions. Built with Claude Code, React Three Fiber and Vercel; the demo replays a real IPL final.
 
 (Currently about 195 words including the placeholder sentence, so it is tight: re-count after you fill it in, see §6.)
 
@@ -46,7 +46,7 @@
 | What would you do next? | Personalise thresholds from what each user opens; a second sport; a smartwatch haptic tap. |
 
 ## 5. What is and isn't in the build (so the note never over-claims)
-- **Built:** Match Room, Cue Radar (5 alert types: milestone, hat-trick, clutch over, collapse risk, final over; "matchup" is not built), Pocket Mode with lock screen, 3D catch-up reel, Stakes Line (3 levels), 3D pitch with illustrative shot map, Gemini route with cache and template fallbacks.
+- **Built:** Match Room, keyboard shortcuts, share, background-tab alerts, installable manifest, Cue Radar (5 alert types: milestone, hat-trick, clutch over, collapse risk, final over; "matchup" is not built), Pocket Mode with lock screen, 3D catch-up reel, Stakes Line (3 levels), 3D pitch with illustrative shot map, Gemini route with cache and template fallbacks.
 - **Not built:** landing page, Tension Graph, Ask CUE, real push notifications, a second match, Hindi. Shot positions are illustrative (seeded), not real data.
 - **Replay, not live:** the UI says so.
 

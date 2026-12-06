@@ -58,7 +58,7 @@ html, body { background: var(--bg-0); color: var(--text-0); font-family: var(--f
 }
 
 /* Scrubber */
-.scrub { appearance: none; background: transparent; height: 20px; cursor: pointer; }
+.scrub { appearance: none; background: transparent; height: 40px; cursor: pointer; }
 .scrub::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--bg-2); }
 .scrub::-moz-range-track { height: 4px; border-radius: 999px; background: var(--bg-2); }
 .scrub::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--text-0); border: 0; }

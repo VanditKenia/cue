@@ -1,33 +1,83 @@
-# CUE — Dream11 Assignment Starter Kit
+# CUE: know exactly when to look up
 
-**CUE: know exactly when to look up.**
-An AI match companion for fans who *can't* watch every ball (in a lecture, at work, on a train). It warns you **before** a big moment happens, and when you come back it replays what you missed in a 10-second 3D catch-up.
+An AI cricket companion for fans who **can't watch every ball** (in a lecture, at work, on a train). It tells you **when to look up**: a heads-up *before* the big moment, not a score after it. When you come back, it replays only what mattered.
 
-## What's in this kit
+The demo **replays a real match ball by ball** (IPL 2019 Final, from [Cricsheet](https://cricsheet.org)). It is a replay, not a live feed, and the UI says so. Shot positions are **illustrative** (seeded, not real data).
 
-| File | What it is | When to use it |
-|---|---|---|
-| `00_IDEA.md` | The fan problem, the insight, why it's original, the ideas I rejected | Read first. This is also your interview story |
-| `01_PRD.md` | Product requirements: features, user stories, scope, non-goals, acceptance criteria | Before building |
-| `02_DESIGN_SYSTEM.md` | Visual direction, colors, type, motion rules, the 3D scenes | When building UI |
-| `03_ARCHITECTURE.md` | Stack, folder structure, data pipeline, the Cue Score and win-probability math, AI prompts | When building logic |
-| `04_ROADMAP.md` | Day-by-day plan across the 5 days, with exit criteria | Every morning |
-| `05_CLAUDE_CODE_PROMPTS.md` | Prompts you can paste into Claude Code, phase by phase | While building |
-| `06_SUBMISSION.md` | 200-word note (draft), demo script, QA checklist, interview prep | Day 5 |
-| `CLAUDE.md` | Rules Claude Code follows automatically. **Copy it to your repo root** | Day 1, before the first prompt |
-| `.claude/commands/*.md` | Slash commands for Claude Code (`/phase`, `/polish`, `/qa`) | While building |
+> Rule of the build: **the math decides, the AI narrates.** Every number and alert comes from tested engine code in `src/engine/`. The AI only writes words, and a validator rejects any text with a number that isn't in the match state.
 
-## How to start (10 minutes)
+## Features
+
+- **Match Room:** score ticker with rolling digits, batters and bowler, required rate, ball chips, a Tension Pulse that gets louder as the match gets tenser.
+- **Cue Radar:** alerts *before* big moments (milestone, hat-trick, clutch over, collapse risk, final over) with a heads-up time shown as "in a live match". Three sensitivities. Each alert says **why this cue** fired.
+- **Pocket Mode and catch-up:** "I'm busy" turns the screen into a phone lock screen where alerts arrive as notifications. "I'm back" plays a short 3D reel of only the key balls, then a summary and a tension line for the time you were away.
+- **Stakes Line:** one line on why this moment matters, at Casual, Regular or Nerd level (win probability only in Nerd).
+- **3D pitch:** React Three Fiber field with a trajectory arc per ball (four, six, dot, wicket burst), floodlight bloom, idle camera sway, 2D fallback without WebGL.
+- **AI text, safely:** cache first (377 texts written offline with Claude Code), then live Google Gemini through a serverless route, then templates. Every text passes the validator. Works with no key.
+- **Background-tab alerts:** the tab title flashes when an alert fires in a hidden tab; an optional browser notification if you opt in.
+- **Saved settings:** sensitivity, knowledge level, haptics, notifications and busy state are remembered (localStorage).
+- **Accessibility:** alerts announced to screen readers (polite; assertive for the final over), labelled buttons, keyboard shortcuts, reduced-motion support, 40 px minimum tap targets.
+- **Keyboard shortcuts (desktop):** `B` busy/back, `Space` play/pause, `?` shortcuts sheet.
+- **Share:** Web Share API with copy-link fallback; link previews use the Open Graph image.
+- **Installable (PWA manifest):** add to home screen on phones. There is deliberately no service worker and no offline caching.
+- **First-visit hint:** a 3-step tour and a gentle nudge on "I'm busy". Skip it with `?nohint=1`.
+
+## Run it
+
+Requires Node 20+.
 
 ```bash
-mkdir cue && cd cue
-git init
-# copy CLAUDE.md and the .claude/ folder from this kit into ./cue
-# copy the docs into ./cue/docs/
-claude          # start Claude Code
+npm install
+npm run dev          # http://localhost:5173  (no /api route locally: cache and templates are used)
+npm run typecheck
+npm test             # Vitest: engine, validator, API route, client fallback, cache, settings
+npm run build
 ```
 
-Then paste **Prompt 0** from `05_CLAUDE_CODE_PROMPTS.md`.
+Useful scripts:
 
-## The deadline
-5 days, weekends included, counted from when the email arrived. Treat **Day 4 night as your real deadline**, so Day 5 is spare time for fixes and submission.
+```bash
+npx tsx scripts/qa-replay.ts          # replays the match through the validator (4,598 texts, 0 contradictions)
+npx tsx scripts/check-cache.ts        # re-validates the hand-written AI cache
+npx tsx scripts/build-wp-table.ts     # rebuilds the win-probability table (needs data/raw/, not committed)
+npx tsx scripts/convert-cricsheet.ts data/raw/1181768.json public/matches/ipl2019-final.json
+```
+
+To run the real `/api/narrate` function locally: `vercel env pull .env.local && vercel dev`.
+
+## Deploy (Vercel)
+
+Short version: import the repo in Vercel (Vite is detected), add the environment variables below for **Production and Preview**, deploy. Step-by-step with checks for the live call: **[docs/07_DEPLOY.md](docs/07_DEPLOY.md)**.
+
+## Environment variables
+
+| Name | Required | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | Only for live AI text | Server-side only (`api/narrate.ts`). Never use a `VITE_` prefix. Without it the app uses cached text and templates. |
+| `SITE_URL` | Recommended | Absolute URL used in the `og:image` tag so link previews work, e.g. `https://your-app.vercel.app`. |
+| `GEMINI_MODEL` | No | Overrides the default model, `gemini-3.5-flash-lite`. |
+| `NARRATE_TIMEOUT_MS` | No | Server timeout for the Gemini call (default 8000). |
+
+`.env*` files are git-ignored. `data/raw/` (the full Cricsheet dump) is git-ignored too.
+
+## How it is built
+
+```
+src/engine/    pure TypeScript: state, win probability (empirical IPL table), leverage, cue score, catch-up, replay clock
+src/ai/        payload builders, validator, cache-first client, templates
+src/three/     the 3D pitch, arcs, camera rig, hero ball (lazy-loaded)
+src/components, src/pages, src/store (Zustand), src/lib
+api/narrate.ts serverless route (validation, 8 s timeout, per-IP rate limit, clean JSON errors)
+scripts/       data conversion, win-probability table, AI cache export/check, QA replay
+docs/          idea, PRD, design system, architecture, roadmap, submission note, deploy guide
+```
+
+Stack: Vite, React 18, TypeScript (strict), Tailwind, Framer Motion, GSAP, Zustand, three / React Three Fiber / drei / postprocessing, Vitest, Google Gemini (`@google/genai`).
+
+## Honest limits
+
+- It replays one real match; it is not connected to a live feed.
+- Win probability comes from a table built from about 1,200 IPL matches. It has not been calibrated out of sample.
+- Alert timing ("~1 min") is what it would be in a live match; the replay runs faster than real time.
+- The `MATCHUP` alert type is not built. There is no landing page, Tension Graph, Ask CUE or real push notifications.
+- The per-IP rate limit in the API route is in memory per serverless instance (best effort, not global).

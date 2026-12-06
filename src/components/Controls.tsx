@@ -24,7 +24,7 @@ export function Scrubber() {
   const alerts = useMatch((s) => s.alerts);
   const seek = useMatch((s) => s.seek);
   return (
-    <div className="relative flex-1 py-3">
+    <div className="relative min-w-[96px] flex-1">
       {/* Radar moments are the only lime on the track */}
       {alerts.map((a) => (
         <span
