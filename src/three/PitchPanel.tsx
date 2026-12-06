@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useWhenIdle } from '../lib/idle';
+import { useInView } from '../lib/useVisibility';
 import { useMatch } from '../store/useMatch';
-import { rise } from '../lib/ui';
 import { PitchFallback } from './PitchFallback';
 import type { SceneArc } from './PitchScene';
 import { arcPoints, shotFor } from './shots';
@@ -40,14 +40,18 @@ function useLiveArcs(): { arcs: SceneArc[]; shakeKey: number } {
 
 export function PitchPanel() {
   const { arcs, shakeKey } = useLiveArcs();
-  const paused = useMatch((s) => !!s.pocket || !!s.reel); // an overlay covers the pitch: stop rendering it
-  const webgl = hasWebGL();
+  const overlay = useMatch((s) => !!s.pocket || !!s.reel); // an overlay covers the pitch: stop rendering it
+  const idle = useWhenIdle({ timeout: 1500 }); // first paint stays light: no WebGL context or three.js until idle
+  const webgl = idle && hasWebGL();
+  const wrap = useRef<HTMLDivElement>(null);
+  const inView = useInView(wrap);
+  const paused = overlay || !inView;
   const fallback = <PitchFallback arcs={arcs} />;
 
   return (
-    <motion.section {...rise} className="relative overflow-hidden rounded-[20px] border border-line bg-bg-1" aria-label="Pitch view">
-      <div className="relative aspect-[4/3] w-full bg-bg-0">
-        {webgl ? (
+    <section className="rise-in relative overflow-hidden rounded-[20px] border border-line bg-bg-1" aria-label="Pitch view">
+      <div ref={wrap} className="relative aspect-[4/3] w-full bg-bg-0">
+        {!idle ? <div className="absolute inset-0 animate-pulse bg-bg-2" /> : webgl ? (
           <SceneBoundary fallback={fallback}>
             <Suspense fallback={<div className="absolute inset-0 animate-pulse bg-bg-2" />}>
               <PitchScene arcs={arcs} shakeKey={shakeKey} paused={paused} />
@@ -61,6 +65,6 @@ export function PitchPanel() {
           </span>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

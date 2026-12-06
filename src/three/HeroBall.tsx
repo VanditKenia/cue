@@ -6,6 +6,7 @@ import { useRef } from 'react';
 import { Arc, makeCurve } from './Arc';
 import type { Pt } from './shots';
 import { cssColor } from './colors';
+import { FrameLimiter } from './FrameLimiter';
 
 const DURATION = 2600;
 const LOOP = 3400;
@@ -31,7 +32,7 @@ function Ball({ born, still }: { born: number; still: boolean }) {
 }
 
 /** Small looping ball on a glowing arc, behind the wordmark. Light: no postprocessing, DPR 1. */
-export default function HeroBall() {
+export default function HeroBall({ active }: { active: boolean }) {
   const reduce = useReducedMotion() ?? false;
   const [born, setBorn] = useState(() => performance.now());
   const color = useMemo(() => cssColor('--four'), []);
@@ -42,7 +43,8 @@ export default function HeroBall() {
   }, [reduce]);
 
   return (
-    <Canvas dpr={1} camera={{ fov: 30, position: [0, 0, 16] }} gl={{ alpha: true, antialias: true }} frameloop={reduce ? 'demand' : 'always'}>
+    <Canvas dpr={1} camera={{ fov: 30, position: [0, 0, 16] }} gl={{ alpha: true, antialias: true }} frameloop={reduce ? 'demand' : 'never'}>
+      {!reduce && <FrameLimiter active={active} fps={24} />}
       <Arc key={born} points={POINTS} color={color} born={reduce ? 0 : born} duration={DURATION} opacity={0.55} segments={28} radius={0.05} />
       <Ball key={`b${born}`} born={born} still={reduce} />
     </Canvas>

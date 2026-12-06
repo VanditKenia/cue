@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useHint } from '../lib/hint';
 import { useMatch } from '../store/useMatch';
-import { rise } from '../lib/ui';
 import type { Speed } from '../engine/replay';
 import { Segmented } from './Segmented';
 
@@ -93,11 +92,11 @@ export function BusyButton() {
 export function Controls() {
   const pocket = useMatch((s) => s.pocket);
   return (
-    <motion.section {...rise} className="card flex flex-wrap items-center gap-3" aria-label="Replay controls">
+    <section className="rise-in card flex flex-wrap items-center gap-3" aria-label="Replay controls">
       <PlayButton />
       <SpeedControl />
       <Scrubber />
       <AnimatePresence initial={false}>{!pocket && <BusyButton key="busy" />}</AnimatePresence>
-    </motion.section>
+    </section>
   );
 }

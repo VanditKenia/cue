@@ -1,20 +1,25 @@
-import { lazy, Suspense } from 'react';
-import { motion } from 'framer-motion';
-import { rise } from '../lib/ui';
+import { lazy, Suspense, useRef } from 'react';
 import { hasWebGL, SceneBoundary } from '../three/support';
+import { useWhenIdle } from '../lib/idle';
+import { useInView, usePageVisible } from '../lib/useVisibility';
 import { useUi } from '../lib/useUi';
 import { ShareButton } from './ShareButton';
 
 const HeroBall = lazy(() => import('../three/HeroBall'));
 
 export function Header() {
+  // Decorative 3D starts well after first paint (and after the pitch scene), and stops when off screen or hidden.
+  const idle = useWhenIdle({ delay: 1500, timeout: 4000 });
+  const wrap = useRef<HTMLDivElement>(null);
+  const inView = useInView(wrap);
+  const pageVisible = usePageVisible();
   return (
-    <motion.header {...rise} className="relative mb-6">
-      {hasWebGL() && (
-        <div className="pointer-events-none absolute -top-6 left-0 h-36 w-72 opacity-80" aria-hidden>
-          <SceneBoundary fallback={null}><Suspense fallback={null}><HeroBall /></Suspense></SceneBoundary>
-        </div>
-      )}
+    <header className="rise-in relative mb-6">
+      <div ref={wrap} className="pointer-events-none absolute -top-6 left-0 h-36 w-72 opacity-80" aria-hidden>
+        {idle && hasWebGL() && (
+          <SceneBoundary fallback={null}><Suspense fallback={null}><HeroBall active={inView && pageVisible} /></Suspense></SceneBoundary>
+        )}
+      </div>
       <div className="absolute right-0 top-0 z-10 flex items-center gap-2">
         <button
           onClick={() => useUi.getState().setShortcuts(true)} aria-label="Keyboard shortcuts"
@@ -34,6 +39,6 @@ export function Header() {
       <p className="relative mt-3 inline-block rounded-full border border-line px-3 py-1 text-xs text-text-2">
         Replaying the IPL 2019 Final ball by ball. Plugs into a live feed in production.
       </p>
-    </motion.header>
+    </header>
   );
 }

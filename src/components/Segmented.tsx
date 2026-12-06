@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 
 type Opt<T> = { value: T; label: string };
 
 /** Pill segmented control with a shared-layout sliding highlight. Used for knowledge, speed and sensitivity. */
-export function Segmented<T extends string | number>(props: {
+function SegmentedImpl<T extends string | number>(props: {
   id: string; label: string; options: Opt<T>[]; value: T; onChange: (v: T) => void;
 }) {
   return (
@@ -13,7 +14,7 @@ export function Segmented<T extends string | number>(props: {
         return (
           <button
             key={o.value} role="radio" aria-checked={active} onClick={() => props.onChange(o.value)}
-            className={`relative min-h-10 rounded-full px-3 py-1.5 text-sm transition-colors ${active ? 'text-text-0' : 'text-text-2 hover:text-text-1'}`}
+            className={`relative min-h-10 min-w-10 rounded-full px-3 py-1.5 text-sm transition-colors ${active ? 'text-text-0' : 'text-text-2 hover:text-text-1'}`}
           >
             {active && (
               <motion.span
@@ -28,3 +29,5 @@ export function Segmented<T extends string | number>(props: {
     </div>
   );
 }
+
+export const Segmented = memo(SegmentedImpl) as typeof SegmentedImpl;

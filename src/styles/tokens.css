@@ -1,5 +1,25 @@
 @import 'tailwindcss';
 
+/* Fonts. Fontshare's CSS API returns the wrong family when two families are requested together
+   (General Sans came back as "Satoshi"), so the files are declared here directly. */
+@font-face {
+  font-family: 'Clash Display'; font-weight: 600; font-style: normal; font-display: swap;
+  src: url('https://cdn.fontshare.com/wf/FPDAZ2S6SW4QMSRIIKNNGTPM6VIXYMKO/5HNPQ453FRLIQWV2FNOBUU3FKTDZQVSG/Z3MGHFHX6DCTLQ55LJYRJ5MDCZPMFZU6.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'General Sans'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('https://cdn.fontshare.com/wf/MFQT7HFGCR2L5ULQTW6YXYZXXHMPKLJ3/YWQ244D6TACUX5JBKATPOW5I5MGJ3G73/7YY3ZAAE3TRV2LANYOLXNHTPHLXVWTKH.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'General Sans'; font-weight: 500; font-style: normal; font-display: swap;
+  src: url('https://cdn.fontshare.com/wf/3RZHWSNONLLWJK3RLPEKUZOMM56GO4LJ/BPDRY7AHVI3MCDXXVXTQQ76H3UXA63S3/SB2OEB6IKZPRR6JT4GFJ2TFT6HBB6AZN.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono'; font-weight: 100 800; font-style: normal; font-display: swap;
+  src: url('https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --bg-0: #05070B;
   --bg-1: #0B0F17;
@@ -72,3 +92,33 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--flood); out
 
 /* Clash Display's space glyph is narrow; at body sizes it reads as run-together words. */
 .font-display { word-spacing: 0.14em; }
+
+/* Tour ring: moves by transform only (never layout), fades in with a CSS animation. */
+.coach-ring {
+  box-shadow: 0 0 0 9999px color-mix(in srgb, var(--bg-0) 45%, transparent);
+  transition: transform 0.35s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease);
+  animation: coach-fade 0.4s var(--ease) both;
+}
+@keyframes coach-fade { from { opacity: 0; } }
+
+/* Tension pulse breathing: CSS-driven; duration and amplitude come from inline style. */
+.pulse-ring { animation: pulse-breathe 1s ease-in-out infinite; will-change: transform; }
+@keyframes pulse-breathe { 50% { transform: scale(var(--amp, 1.08)); } }
+@media (prefers-reduced-motion: reduce) { .pulse-ring { animation: none; } }
+
+/* Entrance animations as CSS (compositor): same motion as the old Framer `rise`, without ~10 JS animations at first render. */
+.rise-in { animation: rise-in 0.5s var(--ease) both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { animation-name: rise-fade; }
+  @keyframes rise-fade { from { opacity: 0; } }
+}
+
+/* Radar alert: the lime glow pulses twice, then settles. */
+.radar-glow { animation: radar-glow 1.6s ease-out both; }
+@keyframes radar-glow {
+  0%, 50% { box-shadow: 0 0 0 transparent; }
+  25%, 75% { box-shadow: 0 0 28px color-mix(in srgb, var(--cue) 55%, transparent); }
+  100% { box-shadow: 0 0 6px color-mix(in srgb, var(--cue) 55%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .radar-glow { animation: none; box-shadow: 0 0 6px color-mix(in srgb, var(--cue) 55%, transparent); } }

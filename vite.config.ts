@@ -14,6 +14,8 @@ const siteUrlPlugin = (): Plugin => ({
 });
 
 export default defineConfig({
+  // JSON imports (the 83 KB win-probability table) become JSON.parse("...") strings: much cheaper to parse than a JS object literal.
+  json: { stringify: true },
   plugins: [react(), tailwindcss(), siteUrlPlugin()],
   test: { include: ['tests/**/*.test.ts'] },
 });

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 import { Bloom, EffectComposer } from '@react-three/postprocessing';
@@ -6,6 +6,8 @@ import { Arc } from './Arc';
 import { Burst } from './Burst';
 import { CameraRig, type CameraPreset } from './CameraRig';
 import { Field } from './Field';
+import { FrameLimiter } from './FrameLimiter';
+import { usePageVisible } from '../lib/useVisibility';
 import { KIND_VAR, type Pt, type Shot, type ShotKind } from './shots';
 import { cssColor } from './colors';
 
@@ -17,6 +19,9 @@ const MUTED: ShotKind[] = ['single', 'dot'];
 /** The shared 3D pitch: used live (idle orbit) and in the catch-up reel (GSAP camera cuts). */
 export default function PitchScene({ arcs, shakeKey, preset, paused = false }: Props) {
   const [low, setLow] = useState(false); // PerformanceMonitor flips this: no bloom, DPR 1, fewer arc segments
+  const [fx, setFx] = useState(false); // bloom compiles its shaders on a later task than the first frame
+  const pageVisible = usePageVisible();
+  useEffect(() => { const t = setTimeout(() => setFx(true), 700); return () => clearTimeout(t); }, []);
   const bg = useMemo(() => cssColor('--bg-0'), []);
   const colors = useMemo(
     () => Object.fromEntries((Object.keys(KIND_VAR) as ShotKind[]).map((k) => [k, cssColor(KIND_VAR[k])])) as Record<ShotKind, ReturnType<typeof cssColor>>,
@@ -25,10 +30,11 @@ export default function PitchScene({ arcs, shakeKey, preset, paused = false }: P
 
   return (
     <Canvas
-      frameloop={paused ? 'never' : 'always'} dpr={low ? 1 : [1, 1.75]} camera={{ fov: 44, near: 0.5, far: 260, position: [0, 34, 54] }}
+      frameloop="never" dpr={low ? 1 : [1, 1.5]} camera={{ fov: 44, near: 0.5, far: 260, position: [0, 34, 54] }}
       gl={{ antialias: !low, powerPreference: 'high-performance' }}
     >
-      <PerformanceMonitor onDecline={() => setLow(true)} />
+      <FrameLimiter active={!paused && pageVisible} fps={low ? 24 : 30} />
+      <PerformanceMonitor bounds={() => [22, 45]} onDecline={() => setLow(true)} />
       <color attach="background" args={[bg]} />
       <fog attach="fog" args={[bg, 70, 150]} />
       <Field />
@@ -45,7 +51,7 @@ export default function PitchScene({ arcs, shakeKey, preset, paused = false }: P
         ),
       )}
       <CameraRig preset={preset} shakeKey={shakeKey} />
-      {!low && (
+      {!low && fx && (
         <EffectComposer multisampling={0}>
           <Bloom intensity={0.7} luminanceThreshold={0.6} luminanceSmoothing={0.25} mipmapBlur />
         </EffectComposer>

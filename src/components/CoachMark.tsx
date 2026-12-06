@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useHint } from '../lib/hint';
+import { useWhenIdle } from '../lib/idle';
 import { useUi } from '../lib/useUi';
 import { EASE } from '../lib/ui';
 
@@ -10,49 +11,64 @@ const STEPS = [
   { target: '[data-coach="busy"]', title: "I'm busy", body: "Tap it when you can't watch. CUE keeps watching, pings you before big moments, and \"I'm back\" replays only what mattered." },
 ];
 
-type Box = { top: number; left: number; width: number; height: number };
+type Box = { x: number; y: number; w: number; h: number };
+const same = (a: Box | null, b: Box | null) => !!a && !!b && a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h;
 
-/** Dismissible 3-step tour. Highlights the real element for each step; neutral ring (lime stays for Radar). */
+/**
+ * Dismissible 3-step tour. Highlights the real element for each step; neutral ring (lime stays for Radar).
+ * The ring moves with `transform` and is measured only on scroll, resize and element resize
+ * (no polling, and no animated top/left/width/height, which caused forced reflows and layout shifts).
+ */
 export function CoachMark() {
   const active = useHint((s) => s.active);
   const done = useHint((s) => s.done);
   const [step, setStep] = useState(0);
-  const [ready, setReady] = useState(false);
+  const idle = useWhenIdle({ delay: 1200, timeout: 4000 }); // the tour never competes with first paint
   const [box, setBox] = useState<Box | null>(null);
   const sheetOpen = useUi((s) => s.shortcuts);
+  const ready = idle && active;
 
   useEffect(() => {
-    if (!active) return;
-    const t = setTimeout(() => setReady(true), 1500);
-    return () => clearTimeout(t);
-  }, [active]);
-
-  useEffect(() => {
-    if (!active || !ready) return;
+    if (!ready) return;
     const el = document.querySelector(STEPS[step].target);
-    el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (!el) return;
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    let raf = 0;
     const measure = () => {
-      const r = el?.getBoundingClientRect();
-      setBox(r && r.width > 0 ? { top: r.top - 6, left: r.left - 6, width: r.width + 12, height: r.height + 12 } : null);
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const next = r.width > 0 ? { x: Math.round(r.left - 6), y: Math.round(r.top - 6), w: Math.round(r.width + 12), h: Math.round(r.height + 12) } : null;
+      setBox((prev) => (same(prev, next) ? prev : next));
     };
-    measure();
-    const t = setInterval(measure, 150); // follows smooth scroll, resize and the moving replay
-    return () => clearInterval(t);
-  }, [active, ready, step]);
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    schedule();
+    const settle = setTimeout(schedule, 700); // after the smooth scroll has finished
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const ro = new ResizeObserver(schedule);
+    ro.observe(el);
+    ro.observe(document.body);
+    return () => {
+      clearTimeout(settle);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      ro.disconnect();
+    };
+  }, [ready, step]);
 
-  if (!active || !ready || sheetOpen) return null; // never sit on top of the shortcuts sheet
+  if (!ready || sheetOpen) return null; // never sit on top of the shortcuts sheet
   const last = step === STEPS.length - 1;
   // On phones, keep the card out of the way of the thing it points at.
-  const atTop = !!box && box.top + box.height / 2 > window.innerHeight * 0.5;
+  const atTop = !!box && box.y + box.h / 2 > window.innerHeight * 0.5;
   const s = STEPS[step];
 
   return (
     <>
       {box && (
-        <motion.div
-          aria-hidden className="pointer-events-none fixed z-40 rounded-[22px] border-2 border-flood/80"
-          initial={{ opacity: 0 }} animate={{ opacity: 1, ...box }} transition={{ duration: 0.4, ease: EASE }}
-          style={{ boxShadow: '0 0 0 9999px color-mix(in srgb, var(--bg-0) 45%, transparent)' }}
+        <div
+          aria-hidden className="coach-ring pointer-events-none fixed left-0 top-0 z-40 rounded-[22px] border-2 border-flood/80"
+          style={{ width: box.w, height: box.h, transform: `translate(${box.x}px, ${box.y}px)` }}
         />
       )}
       <AnimatePresence mode="wait">

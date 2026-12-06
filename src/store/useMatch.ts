@@ -7,6 +7,7 @@ import { Replay, type Speed } from '../engine/replay';
 import { alertReason, alertTitle, etaShort, type Level } from '../ai/templates';
 import { browserNotify, flashTitle } from '../lib/attention';
 import { loadSettings, saveSettings } from '../lib/settings';
+import { whenIdle } from '../lib/idle';
 
 export type Reel = Catchup & { from: number; to: number };
 
@@ -69,8 +70,9 @@ export const useMatch = create<Store>((set, get) => ({
       const firstOf15 = data.balls.findIndex((b) => b.inning === 2 && b.over === 15);
       replay.seek(firstOf15 - 1);
       get().setSpeed(4);
-      replay.play();
-      set({ playing: true });
+      // The replay ticks (and re-renders the room every few hundred ms) only once the page is idle,
+      // so first paint and hydration are never competing with it.
+      whenIdle(() => { replay?.play(); set({ playing: !!replay?.playing }); }, { timeout: 1500 });
       if (saved.busy) set({ pocket: { from: get().index } }); // reloaded while busy: back to the lock screen
     } catch {
       set({ status: 'error' });

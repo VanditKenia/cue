@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useReducedMotion } from 'framer-motion';
-import gsap from 'gsap';
 
 export type CameraPreset = { key: number; theta: number; radius: number; height: number };
 
@@ -10,6 +9,7 @@ type Props = { preset?: CameraPreset; shakeKey: number };
 /**
  * Live: slow idle sway. Reel: GSAP cuts to `preset` and dollies in. Wickets shake the camera.
  * With reduced motion there is no sway, no dolly and no shake: cuts only.
+ * GSAP is imported on demand, so the live pitch never downloads it.
  */
 export function CameraRig({ preset, shakeKey }: Props) {
   const reduce = useReducedMotion();
@@ -18,11 +18,17 @@ export function CameraRig({ preset, shakeKey }: Props) {
 
   useEffect(() => {
     if (!preset) return;
-    const tl = gsap.timeline();
-    tl.set(rig.current, { theta: preset.theta, height: preset.height });
-    if (reduce) tl.set(rig.current, { radius: preset.radius });
-    else tl.fromTo(rig.current, { radius: preset.radius * 1.3 }, { radius: preset.radius, duration: 1.2, ease: 'power2.out' });
-    return () => { tl.kill(); };
+    let tl: { kill(): void } | undefined;
+    let dead = false;
+    void import('gsap').then(({ default: gsap }) => {
+      if (dead) return;
+      const t = gsap.timeline();
+      t.set(rig.current, { theta: preset.theta, height: preset.height });
+      if (reduce) t.set(rig.current, { radius: preset.radius });
+      else t.fromTo(rig.current, { radius: preset.radius * 1.3 }, { radius: preset.radius, duration: 1.2, ease: 'power2.out' });
+      tl = t;
+    });
+    return () => { dead = true; tl?.kill(); };
   }, [preset, reduce]);
 
   useEffect(() => {

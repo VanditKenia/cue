@@ -74,6 +74,14 @@ docs/          idea, PRD, design system, architecture, roadmap, submission note,
 
 Stack: Vite, React 18, TypeScript (strict), Tailwind, Framer Motion, GSAP, Zustand, three / React Three Fiber / drei / postprocessing, Vitest, Google Gemini (`@google/genai`).
 
+## Performance notes
+
+- The 3D scene (three.js, about 214 KB gzipped) and the hero ball load only after the page has loaded and gone idle; until then a skeleton holds the space. The replay clock also starts at idle.
+- 3D runs at a capped 30 fps (24 for the hero), pauses when the tab is hidden, the canvas is off screen or an overlay covers it, uses DPR up to 1.5, and compiles shaders with `compileAsync`. Bloom switches on shortly after the first frame.
+- Entrance animations, the tension pulse and the background glow are CSS (no per-frame JavaScript). Framer Motion `layout` is used only where it is needed, so replay ticks don't re-measure the page.
+- Fonts are declared in `src/styles/tokens.css` and preloaded from `index.html` (no render-blocking font stylesheet requests). Fontshare's CSS API returns the wrong family when two families are requested together, which is why the files are declared directly.
+- Panels not needed for the first screen (lock screen, catch-up reel, tour, shortcuts sheet, debug page) are separate chunks.
+
 ## Honest limits
 
 - It replays one real match; it is not connected to a live feed.

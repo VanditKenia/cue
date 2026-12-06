@@ -1,7 +1,5 @@
-import { motion } from 'framer-motion';
 import { useMatch } from '../store/useMatch';
 import { oversText, teamShort } from '../ai/templates';
-import { rise } from '../lib/ui';
 import { RollingNumber } from './RollingNumber';
 
 const Stat = ({ k, v }: { k: string; v: string | number }) => (
@@ -18,7 +16,7 @@ export function ScoreTicker() {
   const chase = st.runsNeeded !== undefined;
 
   return (
-    <motion.section {...rise} className="card" aria-label="Scoreboard">
+    <section className="rise-in card" aria-label="Scoreboard">
       <div className="flex items-baseline justify-between text-sm text-text-1">
         <span>{bat} · {chase ? `chasing ${st.target}` : '1st innings'}</span>
         <span className="num">{oversText(st.legalBalls)} ov</span>
@@ -45,6 +43,6 @@ export function ScoreTicker() {
           <span className="num">{st.bowler.overs}-{st.bowler.wkts}-{st.bowler.runs}</span>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

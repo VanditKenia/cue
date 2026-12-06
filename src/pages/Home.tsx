@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { useMatch } from '../store/useMatch';
 import { tensionColor, useMediaQuery } from '../lib/ui';
 import { Header } from '../components/Header';
@@ -11,21 +11,25 @@ import { PitchPanel } from '../three/PitchPanel';
 import { RadarFeed } from '../components/RadarFeed';
 import { Controls } from '../components/Controls';
 import { BottomSheet } from '../components/BottomSheet';
-import { LockScreen } from '../components/LockScreen';
-import { CatchupReel } from '../components/CatchupReel';
-import { CoachMark } from '../components/CoachMark';
+import { whenIdle } from '../lib/idle';
+import { useHint } from '../lib/hint';
+import { useUi } from '../lib/useUi';
 import { LiveAnnouncer } from '../components/LiveAnnouncer';
-import { ShortcutsSheet } from '../components/ShortcutsSheet';
 import { Toast } from '../components/Toast';
 import { useShortcuts } from '../lib/useShortcuts';
+
+// Not needed for the first screen: loaded on demand (and fetched quietly once the page is idle).
+const LockScreen = lazy(() => import('../components/LockScreen').then((m) => ({ default: m.LockScreen })));
+const CatchupReel = lazy(() => import('../components/CatchupReel').then((m) => ({ default: m.CatchupReel })));
+const CoachMark = lazy(() => import('../components/CoachMark').then((m) => ({ default: m.CoachMark })));
+const ShortcutsSheet = lazy(() => import('../components/ShortcutsSheet').then((m) => ({ default: m.ShortcutsSheet })));
 
 function Glow() {
   const t = useMatch((s) => s.states[Math.max(s.index, 0)]?.tension ?? 0);
   return (
-    <motion.div
-      aria-hidden className="pointer-events-none fixed inset-0 z-0"
-      style={{ background: `radial-gradient(70% 55% at 50% -5%, ${tensionColor(t)}, transparent 70%)` }}
-      animate={{ opacity: 0.08 + 0.4 * t }} transition={{ duration: 0.8 }}
+    <div
+      aria-hidden className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-700 motion-reduce:transition-none"
+      style={{ background: `radial-gradient(70% 55% at 50% -5%, ${tensionColor(t)}, transparent 70%)`, opacity: 0.08 + 0.4 * t }}
     />
   );
 }
@@ -59,13 +63,21 @@ export function Home() {
   const desktop = useMediaQuery('(min-width: 1024px)');
   useEffect(() => { void load(); }, [load]);
   useShortcuts(desktop);
+  const hintActive = useHint((s) => s.active);
+  const sheetOpen = useUi((s) => s.shortcuts);
+  const [sheetMounted, setSheetMounted] = useState(false);
+  useEffect(() => { if (sheetOpen) setSheetMounted(true); }, [sheetOpen]);
+  useEffect(() => whenIdle(() => {
+    void import('../components/LockScreen');
+    void import('../components/CatchupReel');
+  }, { delay: 3500, timeout: 8000 }), []);
 
   return (
     <MotionConfig reducedMotion="user">
       <Glow />
       <LiveAnnouncer />
       <Toast />
-      <ShortcutsSheet />
+      {sheetMounted && <Suspense fallback={null}><ShortcutsSheet /></Suspense>}
       <main className="relative z-10 mx-auto max-w-[1280px] px-4 pb-28 pt-8 lg:px-8">
         <Header />
         {status === 'error' ? (
@@ -76,9 +88,9 @@ export function Home() {
         ) : status === 'ready' ? <Room desktop={desktop} /> : <Skeleton />}
       </main>
       {status === 'ready' && !desktop && !pocket && !reel && <BottomSheet />}
-      {status === 'ready' && !pocket && !reel && <CoachMark />}
-      <AnimatePresence>{pocket && <LockScreen key="lock" from={pocket.from} />}</AnimatePresence>
-      <AnimatePresence>{reel && <CatchupReel key="reel" reel={reel} />}</AnimatePresence>
+      {status === 'ready' && hintActive && !pocket && !reel && <Suspense fallback={null}><CoachMark /></Suspense>}
+      <AnimatePresence>{pocket && <Suspense key="lock" fallback={null}><LockScreen from={pocket.from} /></Suspense>}</AnimatePresence>
+      <AnimatePresence>{reel && <Suspense key="reel" fallback={null}><CatchupReel reel={reel} /></Suspense>}</AnimatePresence>
     </MotionConfig>
   );
 }

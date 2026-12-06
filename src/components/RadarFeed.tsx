@@ -19,8 +19,10 @@ const SENS: { value: Sensitivity; label: string }[] = [
 /** Alerts that have fired so far, newest first. */
 export function useFiredAlerts(limit = 8): Alert[] {
   const alerts = useMatch((s) => s.alerts);
-  const index = useMatch((s) => s.index);
-  return useMemo(() => alerts.filter((a) => a.atIndex <= index).reverse().slice(0, limit), [alerts, index, limit]);
+  // A number selector: the component re-renders only when an alert fires, not on every ball.
+  // (alerts are sorted by atIndex, so the first `fired` of them are the ones that have fired.)
+  const fired = useMatch((s) => { let n = 0; while (n < s.alerts.length && s.alerts[n].atIndex <= s.index) n++; return n; });
+  return useMemo(() => alerts.slice(0, fired).reverse().slice(0, limit), [alerts, fired, limit]);
 }
 
 export function RadarCard({ a }: { a: Alert }) {
@@ -31,15 +33,9 @@ export function RadarCard({ a }: { a: Alert }) {
   return (
     <motion.li
       layout
-      initial={{ opacity: 0, y: -24, boxShadow: '0 0 0 0 transparent' }}
-      animate={{
-        opacity: 1, y: 0,
-        // lime glow pulses twice, then settles
-        boxShadow: [0, 28, 0, 28, 6].map((r) => `0 0 ${r}px color-mix(in srgb, var(--cue) 55%, transparent)`),
-      }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.6, ease: EASE, boxShadow: { duration: 1.6 } }}
-      className="rounded-[20px] border border-cue/40 bg-bg-2 p-4"
+      initial={{ opacity: 0, y: -24 }} animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.6, ease: EASE }}
+      className="radar-glow rounded-[20px] border border-cue/40 bg-bg-2 p-4"
     >
       <div className="flex items-center justify-between text-xs">
         <span className="rounded-full bg-cue/15 px-2 py-0.5 tracking-wide text-cue">{a.type.replace('_', ' ')}</span>
