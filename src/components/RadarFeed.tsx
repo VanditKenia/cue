@@ -1,0 +1,71 @@
+import { useMemo } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useMatch } from '../store/useMatch';
+import { alertReason, alertTitle, etaLabel } from '../ai/templates';
+import { EASE } from '../lib/ui';
+import type { Alert, Sensitivity } from '../engine/cueScore';
+import { Segmented } from './Segmented';
+
+const SENS: { value: Sensitivity; label: string }[] = [
+  { value: 'big', label: 'Only big' },
+  { value: 'balanced', label: 'Balanced' },
+  { value: 'everything', label: 'Everything' },
+];
+
+/** Alerts that have fired so far, newest first. */
+export function useFiredAlerts(limit = 8): Alert[] {
+  const alerts = useMatch((s) => s.alerts);
+  const index = useMatch((s) => s.index);
+  return useMemo(() => alerts.filter((a) => a.atIndex <= index).reverse().slice(0, limit), [alerts, index, limit]);
+}
+
+export function RadarCard({ a }: { a: Alert }) {
+  return (
+    <motion.li
+      layout
+      initial={{ opacity: 0, y: -24, boxShadow: '0 0 0 0 transparent' }}
+      animate={{
+        opacity: 1, y: 0,
+        // lime glow pulses twice, then settles
+        boxShadow: [0, 28, 0, 28, 6].map((r) => `0 0 ${r}px color-mix(in srgb, var(--cue) 55%, transparent)`),
+      }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.6, ease: EASE, boxShadow: { duration: 1.6 } }}
+      className="rounded-[20px] border border-cue/40 bg-bg-2 p-4"
+    >
+      <div className="flex items-center justify-between text-xs">
+        <span className="rounded-full bg-cue/15 px-2 py-0.5 tracking-wide text-cue">{a.type.replace('_', ' ')}</span>
+        <span className="num text-text-1">Look up in {etaLabel(a.etaSec)}</span>
+      </div>
+      <p className="mt-3 font-display text-xl leading-snug tracking-tight">{alertTitle(a)}</p>
+      <p className="mt-1 text-sm text-text-1">{alertReason(a)}</p>
+    </motion.li>
+  );
+}
+
+export function RadarFeed({ hideTitle = false }: { hideTitle?: boolean }) {
+  const fired = useFiredAlerts();
+  const sensitivity = useMatch((s) => s.sensitivity);
+  const setSensitivity = useMatch((s) => s.setSensitivity);
+
+  return (
+    <section aria-label="Cue Radar" className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {!hideTitle && <h2 className="font-display text-xl tracking-tight">Cue Radar</h2>}
+        <Segmented id="sens" label="Alert sensitivity" options={SENS} value={sensitivity} onChange={setSensitivity} />
+      </div>
+      {fired.length === 0 ? (
+        <div className="card text-sm text-text-2">
+          <div className="mb-3 h-2 w-2/3 animate-pulse rounded-full bg-bg-2" />
+          Radar is watching. Nothing worth your attention yet.
+        </div>
+      ) : (
+        <ul className="flex flex-col gap-3" aria-live="polite">
+          <AnimatePresence initial={false}>
+            {fired.map((a) => <RadarCard key={`${a.atIndex}-${a.type}`} a={a} />)}
+          </AnimatePresence>
+        </ul>
+      )}
+    </section>
+  );
+}

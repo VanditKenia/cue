@@ -41,3 +41,31 @@
 
 html, body { background: var(--bg-0); color: var(--text-0); font-family: var(--font-sans); }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.card {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.wallpaper {
+  background:
+    radial-gradient(60% 40% at 25% 15%, color-mix(in srgb, var(--six) 38%, transparent), transparent 70%),
+    radial-gradient(55% 45% at 80% 75%, color-mix(in srgb, var(--four) 28%, transparent), transparent 70%),
+    var(--bg-0);
+  backdrop-filter: blur(30px);
+}
+
+/* Scrubber */
+.scrub { appearance: none; background: transparent; height: 20px; cursor: pointer; }
+.scrub::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--bg-2); }
+.scrub::-moz-range-track { height: 4px; border-radius: 999px; background: var(--bg-2); }
+.scrub::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--text-0); border: 0; }
+.scrub::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text-0); border: 0; }
+
+button:focus-visible, input:focus-visible { outline: 2px solid var(--flood); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse { animation: none; }
+}
