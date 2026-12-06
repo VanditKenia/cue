@@ -1,0 +1,149 @@
+{
+"stakes:casual:10": "Sharma launches Thakur for six. MI are 10 without loss and flying early.",
+"stakes:regular:10": "Sharma sends Thakur over the rope. MI are 10/0 after 1.5 overs, and the early momentum is theirs.",
+"stakes:nerd:10": "Sharma's six lifts MI to 10/0. Win probability is 47% for MI, leverage still low at 0.15.",
+
+"stakes:casual:12": "De Kock sends Chahar into the stands. That is 15 runs off the last 12 balls, and MI are rattling along.",
+"stakes:regular:12": "De Kock hits Chahar for six. MI are 16/0 after 2.1 overs, with 15 off the last 12 balls.",
+"stakes:nerd:12": "De Kock's six makes it 16/0. MI win probability 49%, leverage 0.14. Still a low-pressure innings.",
+
+"stakes:casual:15": "Another six from de Kock off Chahar! He has 13 from 8 balls and MI are 23 without loss.",
+"stakes:regular:15": "De Kock goes big again off Chahar. MI are 23/0 after 2.3 overs, with 21 from the last 12 balls.",
+"stakes:nerd:15": "De Kock's six lifts MI to 23/0, scoring at 9.20 an over. Win probability 52%, leverage 0.23.",
+
+"stakes:casual:17": "Yet another six from de Kock! He is on 19 from 10 balls and Chahar is being punished.",
+"stakes:regular:17": "De Kock hits Chahar for six again. MI are 29/0 after 2.5 overs, and 27 came off the last 12 balls.",
+"stakes:nerd:17": "De Kock's six: MI 29/0 at 10.24 an over. Win probability 55%, leverage 0.28 and rising.",
+
+"stakes:casual:24": "Sharma finds the boundary off Harbhajan. MI are 37 without loss and the openers are in control.",
+"stakes:regular:24": "Sharma pierces the field for four off Harbhajan. MI are 37/0 after 4.0 overs.",
+"stakes:nerd:24": "Sharma's four takes MI to 37/0. Win probability 57% for MI, leverage 0.26, run rate 9.25.",
+
+"stakes:casual:28": "De Kock clears the rope off Thakur. He is on 29, and MI are 45 without loss.",
+"stakes:regular:28": "De Kock hits Thakur for six. MI are 45/0 after 4.4 overs, and he is 29 off 16.",
+"stakes:nerd:28": "De Kock's six makes it 45/0. MI win probability 60%, leverage 0.25. He is on 29 from 16.",
+
+"stakes:casual:29": "Big wicket! De Kock holes out to Dhoni off Thakur. The flying start stops at 45 for one.",
+"stakes:regular:29": "Thakur strikes! De Kock is caught by Dhoni. MI slip to 45/1 after 4.5 overs, ending a brisk opening stand.",
+"stakes:nerd:29": "De Kock caught by Dhoni. MI are 45/1, win probability down at 47%, leverage 0.19.",
+
+"stakes:casual:32": "Two wickets in a flash! Sharma goes too, caught by Dhoni again. MI have slumped to 45 for two.",
+"stakes:regular:32": "Chahar removes Sharma, caught by Dhoni. From 45/0, MI are now 45/2 after 5.2 overs and Yadav is new.",
+"stakes:nerd:32": "Sharma out, caught Dhoni. MI collapse to 45/2; win probability 39%, leverage 0.23. Yadav starts on 0 off 1.",
+
+"stakes:casual:56": "A rare boundary for MI. Kishan finds four off Bravo, but runs are hard to come by.",
+"stakes:regular:56": "Kishan cuts Bravo for four. MI are 62/2 after 9.1 overs, still rebuilding.",
+"stakes:nerd:56": "Kishan's four: MI 62/2, win probability 41%. Leverage only 0.06 as the innings sits in a lull.",
+
+"stakes:casual:61": "Kishan finds another boundary off Bravo. He is on 14, and MI are slowly building a platform.",
+"stakes:regular:61": "Another four for Kishan off Bravo. MI are 69/2 after 9.5 overs, with 15 off the last 12 balls.",
+"stakes:nerd:61": "Kishan's four takes MI to 69/2. Win probability 42%, leverage 0.14, run rate 7.02.",
+
+"stakes:casual:65": "Yadav steps up with a boundary off Harbhajan. MI are 75 for two and moving along.",
+"stakes:regular:65": "Yadav finds four off Harbhajan. MI are 75/2 after 10.3 overs, with 18 off the last 12 balls.",
+"stakes:nerd:65": "Yadav's four: MI 75/2, win probability 45%, leverage 0.10. The partnership is steadying things.",
+
+"stakes:casual:68": "Kishan brings up 20 with another boundary. MI reach 80 for two.",
+"stakes:regular:68": "Kishan hits four off Harbhajan, taking him to 20 off 20. MI are 80/2 after 11.0 overs.",
+"stakes:nerd:68": "Kishan's four: MI 80/2, run rate 7.27. Win probability 45%, leverage 0.21 as the overs run down.",
+
+"stakes:casual:70": "Tahir strikes straight away! Yadav is bowled and MI are 82 for three. The pressure is on.",
+"stakes:regular:70": "Tahir bowls Yadav! MI slip to 82/3 after 11.2 overs, and Kishan is left alone on 20.",
+"stakes:nerd:70": "Tahir bowls Yadav. MI 82/3, win probability 41%, leverage 0.36 as a third wicket falls.",
+
+"stakes:casual:77": "KH Pandya offers a return catch to Thakur. MI are in trouble at 89 for four.",
+"stakes:regular:77": "Thakur takes a caught-and-bowled to remove KH Pandya. MI are 89/4 after 12.3 overs and in trouble.",
+"stakes:nerd:77": "KH Pandya caught and bowled. MI 89/4, win probability slumps to 27%, leverage 0.14. Two wickets in the last 12 balls.",
+
+"stakes:casual:87": "Pollard cracks Tahir for six and MI bring up 100.",
+"stakes:regular:87": "Pollard hits Tahir for six to take MI to 100/4 after 14.1 overs. The late push begins.",
+"stakes:nerd:87": "Pollard's six: MI 100/4, win probability 34%, leverage 0.10. He has 8 from 5 balls.",
+
+"stakes:casual:90": "Kishan falls, caught by Raina off Tahir. MI slip to 101 for five, with Pollard left to carry them.",
+"stakes:regular:90": "Tahir gets Kishan, caught by Raina. MI are 101/5 after 14.4 overs, and Pollard is the main hope.",
+"stakes:nerd:90": "Kishan out, caught Raina. MI 101/5, win probability 29%, leverage 0.21. Pollard is on 9 from 7.",
+
+"stakes:casual:96": "Pollard finds the boundary off Jadeja. MI edge to 108 for five.",
+"stakes:regular:96": "Pollard hits Jadeja for four. MI are 108/5 after 15.4 overs, with HH Pandya now at the crease.",
+"stakes:nerd:96": "Pollard's four: MI 108/5, run rate 6.89. Win probability 31%, leverage 0.15 with 26 balls left.",
+
+"stakes:casual:103": "Pollard launches Tahir into the crowd. MI are 119 for five and picking up speed.",
+"stakes:regular:103": "Pollard slams Tahir for six. MI are 119/5 after 16.5 overs, with 18 off the last 12 balls.",
+"stakes:nerd:103": "Pollard's six: MI 119/5, win probability 35%, leverage 0.12, with 19 balls left.",
+
+"stakes:casual:107": "Pollard strikes again! Another six off Thakur takes him to 31 and MI to 128.",
+"stakes:regular:107": "Pollard hits Thakur for six. MI are 128/5 after 17.3 overs, with 24 off the last 12 balls.",
+"stakes:nerd:107": "Pollard's six: 128/5, 24 off the last 12 balls. Win probability 36%, leverage 0.13.",
+
+"stakes:casual:109": "Pandya smashes Thakur for six. MI are 135 for five and finishing strongly.",
+"stakes:regular:109": "HH Pandya hits Thakur for six. MI are 135/5 after 17.5 overs, with 26 from the last 12 balls.",
+"stakes:nerd:109": "HH Pandya's six: 135/5, 26 off the last 12 balls. Win probability 38%, leverage 0.17.",
+
+"stakes:casual:111": "Another boundary for Pandya! MI are 140 for five and the finish is gathering pace.",
+"stakes:regular:111": "HH Pandya finds four off Chahar. MI are 140/5 after 18.1 overs, with 29 from the last 12 balls.",
+"stakes:nerd:111": "HH Pandya's four: 140/5, 29 off 12. Win probability 37%, leverage 0.15 with 11 balls left.",
+
+"stakes:casual:112": "Chahar strikes! Pandya is out lbw and MI are 140 for six. Pollard must now finish the job.",
+"stakes:regular:112": "HH Pandya is lbw to Chahar. MI are 140/6 after 18.2 overs, with Pollard left on 32.",
+"stakes:nerd:112": "HH Pandya lbw. MI 140/6, win probability 34%, leverage 0.29. Pollard is on 32 off 19.",
+
+"stakes:casual:114": "Two quick wickets for Chahar. MI are 140 for seven with just 8 balls left.",
+"stakes:regular:114": "DL Chahar strikes again, with RD Chahar caught by du Plessis. MI are 140/7 after 18.4 overs.",
+"stakes:nerd:114": "RD Chahar caught du Plessis. MI 140/7, win probability 29%, leverage 0.29, with 8 balls left.",
+
+"stakes:casual:120": "A run out! McClenaghan is gone and MI are 141 for eight with just 2 balls left.",
+"stakes:regular:120": "McClenaghan is run out. MI are 141/8 after 19.4 overs, with Pollard on 33 and 2 balls left.",
+"stakes:nerd:120": "McClenaghan run out. MI 141/8, 3 wickets in the last 12 balls. Win probability 19%, leverage 0.13.",
+
+"stakes:casual:121": "Pollard finds the rope off Bravo. MI reach 145 for eight with one ball left.",
+"stakes:regular:121": "Pollard hits Bravo for four. MI are 145/8 after 19.5 overs, with one ball remaining.",
+"stakes:nerd:121": "Pollard's four: MI 145/8 with one ball left. Win probability 20%, leverage 0.24.",
+
+"stakes:casual:122": "Pollard finishes the innings with a boundary. MI end on 149 for eight.",
+"stakes:regular:122": "Pollard closes with four off Bravo. MI finish on 149/8, with 13 off the last 12 balls.",
+"stakes:nerd:122": "MI finish 149/8 at 7.45 an over, Pollard 41 off 25. Win probability 23% before the chase begins.",
+
+"stakes:casual:125": "Du Plessis opens with a boundary off McClenaghan. CSK need 146 more from 117 balls.",
+"stakes:regular:125": "Du Plessis hits four off McClenaghan. CSK are 4/0, needing 146 off 117 at 7.49 an over.",
+"stakes:nerd:125": "Du Plessis' four: CSK need 146 off 117, RRR 7.49. Win probability 70%, leverage 0.26.",
+
+"stakes:casual:132": "Watson finds the boundary off KH Pandya. CSK are 12 without loss and cruising.",
+"stakes:regular:132": "Watson hits four off KH Pandya. CSK are 12/0 after 1.4 overs, needing 138 off 110.",
+"stakes:nerd:132": "Watson's four: CSK need 138 off 110, RRR 7.53. Win probability 74%, leverage 0.39.",
+
+"stakes:casual:142": "Du Plessis keeps the boundaries coming. He is on 16 and CSK need 127 more.",
+"stakes:regular:142": "Du Plessis hits another four off KH Pandya. CSK are 23/0, needing 127 off 100.",
+"stakes:nerd:142": "Du Plessis' four: CSK 23/0, RRR 7.62, win probability 77%, leverage 0.25.",
+
+"stakes:casual:143": "Du Plessis smashes KH Pandya for six. He is on 22 from 10 balls and CSK need 121.",
+"stakes:regular:143": "Du Plessis hits six off KH Pandya. CSK are 29/0 after 3.3 overs, needing 121 off 99.",
+"stakes:nerd:143": "Du Plessis' six: CSK need 121 off 99, RRR 7.33. Win probability 79%, leverage 0.48.",
+
+"stakes:casual:144": "Another boundary! Du Plessis is on 26 and CSK need 117 more from 98 balls.",
+"stakes:regular:144": "Du Plessis finds four again. CSK are 33/0 after 3.4 overs, needing 117 off 98.",
+"stakes:nerd:144": "Du Plessis' four: need 117 off 98, RRR 7.16. Win probability 83%, leverage 0.33.",
+
+"stakes:casual:146": "Wicket! Du Plessis is stumped by de Kock off KH Pandya. CSK are 33 for one.",
+"stakes:regular:146": "KH Pandya gets du Plessis, stumped by de Kock. CSK are 33/1 after 4.0 overs, needing 117 off 96.",
+"stakes:nerd:146": "Du Plessis stumped. CSK need 117 off 96, RRR 7.31. Win probability 78%, leverage 0.73 after the wicket.",
+
+"stakes:casual:154": "Watson finds a boundary off Malinga. CSK need 108 more from 88 balls.",
+"stakes:regular:154": "Watson hits Malinga for four. CSK are 42/1, needing 108 off 88.",
+"stakes:nerd:154": "Watson's four off Malinga: need 108 off 88, RRR 7.36. Win probability 81%, leverage 0.54.",
+
+"stakes:casual:156": "Watson sends Malinga over the rope! CSK need 102 now, and the chase is going well.",
+"stakes:regular:156": "Watson hits Malinga for six. CSK are 48/1 after 5.4 overs, needing 102 off 86.",
+"stakes:nerd:156": "Watson's six: need 102 off 86, RRR 7.12. Win probability 88%, leverage only 0.22.",
+
+"stakes:casual:158": "Watson takes Malinga for another boundary. CSK need 97 more and look comfortable.",
+"stakes:regular:158": "Watson hits four off Malinga. CSK are 53/1, needing 97 off 85, with 20 off the last 12 balls.",
+"stakes:nerd:158": "Watson's four: need 97 off 85, RRR 6.85. Win probability 89%, leverage 0.10.",
+
+"stakes:casual:174": "Watson finds four off McClenaghan. CSK need 85 from 70 balls, with Watson on 29.",
+"stakes:regular:174": "Watson hits McClenaghan for four. CSK are 65/1 after 8.2 overs, needing 85 off 70.",
+"stakes:nerd:174": "Watson's four: need 85 off 70, RRR 7.29. Win probability 84%, leverage 0.22.",
+
+"stakes:casual:181": "RD Chahar traps Raina lbw. CSK are 70 for two.",
+"stakes:regular:181": "RD Chahar traps Raina lbw. CSK are 70/2 after 9.2 overs, needing 80 off 64.",
+"stakes:nerd:181": "Raina lbw. CSK need 80 off 64, RRR 7.50. Win probability 74%, leverage 0.56."
+}

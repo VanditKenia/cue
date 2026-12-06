@@ -2,10 +2,17 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMatch } from '../store/useMatch';
 import { alertReason, alertTitle, etaLabel } from '../ai/templates';
+import { alertReq } from '../ai/payload';
+import { useNarration } from '../ai/useNarration';
+import { AiText } from './AiText';
 import { EASE } from '../lib/ui';
 import type { Alert } from '../engine/cueScore';
 
 function Notification({ a }: { a: Alert }) {
+  const data = useMatch((s) => s.data!);
+  const states = useMatch((s) => s.states);
+  const req = useMemo(() => alertReq(data, states, a), [data, states, a]);
+  const { text, ai } = useNarration(req, alertTitle(a));
   return (
     <motion.li
       layout initial={{ opacity: 0, y: -40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -17,8 +24,9 @@ function Notification({ a }: { a: Alert }) {
         <span className="tracking-wide">CUE</span>
         <span className="ml-auto">now</span>
       </div>
-      <p className="mt-2 text-[15px] font-medium">Look up in {etaLabel(a.etaSec)}. {alertTitle(a)}</p>
+      <AiText text={text} ai={ai} className="mt-2 text-[15px] font-medium" />
       <p className="mt-0.5 text-sm text-text-1">{alertReason(a)}</p>
+      <p className="mt-1 text-xs text-text-2">{etaLabel(a.etaSec)}</p>
     </motion.li>
   );
 }

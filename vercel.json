@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/((?!api/|matches/|ai-cache/|assets/).*)", "destination": "/index.html" }]
+}

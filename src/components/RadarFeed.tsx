@@ -2,6 +2,9 @@ import { useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMatch } from '../store/useMatch';
 import { alertReason, alertTitle, etaLabel } from '../ai/templates';
+import { alertReq } from '../ai/payload';
+import { useNarration } from '../ai/useNarration';
+import { AiText } from './AiText';
 import { EASE } from '../lib/ui';
 import type { Alert, Sensitivity } from '../engine/cueScore';
 import { Segmented } from './Segmented';
@@ -20,6 +23,10 @@ export function useFiredAlerts(limit = 8): Alert[] {
 }
 
 export function RadarCard({ a }: { a: Alert }) {
+  const data = useMatch((s) => s.data!);
+  const states = useMatch((s) => s.states);
+  const req = useMemo(() => alertReq(data, states, a), [data, states, a]);
+  const { text, ai } = useNarration(req, alertTitle(a));
   return (
     <motion.li
       layout
@@ -35,9 +42,9 @@ export function RadarCard({ a }: { a: Alert }) {
     >
       <div className="flex items-center justify-between text-xs">
         <span className="rounded-full bg-cue/15 px-2 py-0.5 tracking-wide text-cue">{a.type.replace('_', ' ')}</span>
-        <span className="num text-text-1">Look up in {etaLabel(a.etaSec)}</span>
+        <span className="num text-text-1">{etaLabel(a.etaSec)}</span>
       </div>
-      <p className="mt-3 font-display text-xl leading-snug tracking-tight">{alertTitle(a)}</p>
+      <AiText text={text} ai={ai} className="mt-3 font-display text-xl leading-snug tracking-tight" />
       <p className="mt-1 text-sm text-text-1">{alertReason(a)}</p>
     </motion.li>
   );

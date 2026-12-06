@@ -41,7 +41,9 @@ const TITLES: Record<Alert['type'], string> = {
 
 export const alertTitle = (a: Alert) => TITLES[a.type];
 export const alertReason = (a: Alert) => a.reasonFacts.slice(1).join(' · ') || a.reasonFacts[0];
-export const etaLabel = (sec: number) => (sec < 50 ? `~${sec} sec` : `~${Math.max(1, Math.round(sec / 60))} min`);
+export const etaShort = (sec: number) => (sec < 50 ? `~${sec} sec` : `~${Math.max(1, Math.round(sec / 60))} min`);
+// Replay runs faster than real time, so every ETA says what it would be live.
+export const etaLabel = (sec: number) => `${etaShort(sec)} in a live match`;
 
 export function ballText(b: Ball): string {
   if (b.wicket) {

@@ -5,6 +5,9 @@ import { ballText, summaryText } from '../ai/templates';
 import { EASE, tensionColor } from '../lib/ui';
 import { chipOf } from './BallTimeline';
 import { Sparkline } from './Sparkline';
+import { AiText } from './AiText';
+import { catchupReq } from '../ai/payload';
+import { useNarration } from '../ai/useNarration';
 
 export const MS_PER_CARD = 1500;
 
@@ -16,6 +19,9 @@ export function CatchupReel({ reel }: { reel: Reel }) {
   const total = reel.picks.length; // step === total → summary card
   const summary = useMemo(() => summaryText(balls, states, reel.from, reel.to, data!.meta), [balls, states, reel, data]);
   const away = useMemo(() => states.slice(Math.max(reel.from + 1, 0), reel.to + 1).map((s) => s.tension), [states, reel]);
+
+  const req = useMemo(() => (reel.to >= 0 ? catchupReq(data!, states, reel.from, reel.to) : null), [data, states, reel]);
+  const narrated = useNarration(req, reel.message ?? summary.text);
 
   useEffect(() => {
     if (step >= total) return;
@@ -58,7 +64,7 @@ export function CatchupReel({ reel }: { reel: Reel }) {
                 transition={{ duration: 0.5, ease: EASE }} className="card w-full"
               >
                 <p className="text-sm text-text-1">While you were away</p>
-                <p className="mt-2 font-display text-[28px] leading-tight tracking-tight">{reel.message ?? summary.text}</p>
+                <AiText text={narrated.text} ai={narrated.ai} className="mt-2 font-display text-[28px] leading-tight tracking-tight" />
                 {reel.message && <p className="mt-3 text-sm text-text-1">{summary.text}</p>}
                 <div className="mt-6"><Sparkline values={away} /></div>
                 <p className="mt-1 text-xs text-text-2">Tension while you were away</p>

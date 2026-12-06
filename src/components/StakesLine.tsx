@@ -1,7 +1,11 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { useMatch } from '../store/useMatch';
 import { stakesText, type Level } from '../ai/templates';
-import { EASE, rise } from '../lib/ui';
+import { rise } from '../lib/ui';
+import { stakesReq } from '../ai/payload';
+import { useNarration } from '../ai/useNarration';
+import { AiText } from './AiText';
 import { Segmented } from './Segmented';
 
 const LEVELS: { value: Level; label: string }[] = [
@@ -18,9 +22,11 @@ export function KnowledgeToggle() {
 
 export function StakesLine() {
   const { data, states, index, level } = useMatch();
-  const text = stakesText(
-    states[Math.max(index, 0)], level, data!.meta, data!.balls[index], index === data!.balls.length - 1,
-  );
+  const final = index === data!.balls.length - 1;
+  const template = stakesText(states[Math.max(index, 0)], level, data!.meta, data!.balls[index], final);
+  // The final ball is a result, not a moment to narrate: keep the template.
+  const req = useMemo(() => (index >= 0 && !final ? stakesReq(data!, states, index, level) : null), [data, states, index, level, final]);
+  const { text, ai } = useNarration(req, template);
   return (
     <motion.section {...rise} className="card" aria-label="Why this moment matters">
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -28,14 +34,7 @@ export function StakesLine() {
         <KnowledgeToggle />
       </div>
       <div className="min-h-[3.5rem]" aria-live="polite">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={text} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: EASE }} className="font-display text-xl leading-snug tracking-tight"
-          >
-            {text}
-          </motion.p>
-        </AnimatePresence>
+        <AiText text={text} ai={ai} className="font-display text-xl leading-snug tracking-tight" />
       </div>
     </motion.section>
   );
