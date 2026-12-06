@@ -33,7 +33,7 @@ export function StakesLine() {
         <h2 className="text-sm text-text-1">Why it matters</h2>
         <KnowledgeToggle />
       </div>
-      <div className="min-h-[3.5rem]" aria-live="polite">
+      <div className="min-h-[3.5rem]">
         <AiText text={text} ai={ai} className="font-display text-xl leading-snug tracking-normal" />
       </div>
     </motion.section>

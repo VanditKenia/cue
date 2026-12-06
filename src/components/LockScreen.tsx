@@ -62,7 +62,7 @@ export function LockScreen({ from }: { from: number }) {
             {now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false })}
           </div>
         </div>
-        <ul className="mt-10 flex flex-col gap-3 overflow-y-auto" aria-live="polite">
+        <ul className="mt-10 flex flex-col gap-3 overflow-y-auto">
           <AnimatePresence initial={false}>
             {received.map((a) => <Notification key={`${a.atIndex}-${a.type}`} a={a} />)}
           </AnimatePresence>

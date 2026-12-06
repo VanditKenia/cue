@@ -2,6 +2,8 @@ import { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { rise } from '../lib/ui';
 import { hasWebGL, SceneBoundary } from '../three/support';
+import { useUi } from '../lib/useUi';
+import { ShareButton } from './ShareButton';
 
 const HeroBall = lazy(() => import('../three/HeroBall'));
 
@@ -13,6 +15,15 @@ export function Header() {
           <SceneBoundary fallback={null}><Suspense fallback={null}><HeroBall /></Suspense></SceneBoundary>
         </div>
       )}
+      <div className="absolute right-0 top-0 z-10 flex items-center gap-2">
+        <button
+          onClick={() => useUi.getState().setShortcuts(true)} aria-label="Keyboard shortcuts"
+          className="hidden min-h-10 min-w-10 items-center justify-center rounded-full border border-line bg-bg-1/80 text-sm text-text-1 backdrop-blur lg:inline-flex"
+        >
+          ?
+        </button>
+        <ShareButton />
+      </div>
       <div className="relative flex flex-wrap items-end gap-x-4 gap-y-1">
         <h1 className="font-display text-[44px] font-semibold leading-none tracking-[-0.02em]">CUE</h1>
         <p className="font-display text-xl text-text-1">Know exactly when to look up.</p>

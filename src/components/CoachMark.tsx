@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useHint } from '../lib/hint';
+import { useUi } from '../lib/useUi';
 import { EASE } from '../lib/ui';
 
 const STEPS = [
@@ -18,6 +19,7 @@ export function CoachMark() {
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
   const [box, setBox] = useState<Box | null>(null);
+  const sheetOpen = useUi((s) => s.shortcuts);
 
   useEffect(() => {
     if (!active) return;
@@ -38,7 +40,7 @@ export function CoachMark() {
     return () => clearInterval(t);
   }, [active, ready, step]);
 
-  if (!active || !ready) return null;
+  if (!active || !ready || sheetOpen) return null; // never sit on top of the shortcuts sheet
   const last = step === STEPS.length - 1;
   // On phones, keep the card out of the way of the thing it points at.
   const atTop = !!box && box.top + box.height / 2 > window.innerHeight * 0.5;
@@ -57,7 +59,7 @@ export function CoachMark() {
         <motion.div
           key={step} role="dialog" aria-label="Quick tour"
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.35, ease: EASE }}
-          className={`fixed inset-x-4 z-[45] mx-auto max-w-sm rounded-[20px] border border-line bg-bg-2 p-5 shadow-2xl lg:bottom-8 lg:left-auto lg:right-8 lg:top-auto lg:mx-0 lg:w-96 ${atTop ? 'top-4' : 'bottom-24'}`}
+          className={`fixed inset-x-4 z-[45] mx-auto max-w-sm rounded-[20px] border border-line bg-bg-2 p-5 shadow-2xl lg:bottom-8 lg:left-auto lg:right-8 lg:top-auto lg:mx-0 lg:w-96 ${atTop ? 'top-16' : 'bottom-24'}`}
         >
           <div className="flex items-center justify-between text-xs text-text-2">
             <span className="num">{step + 1} of {STEPS.length}</span>

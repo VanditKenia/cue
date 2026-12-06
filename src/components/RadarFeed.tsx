@@ -5,6 +5,7 @@ import { alertReason, alertTitle, etaLabel } from '../ai/templates';
 import { alertReq } from '../ai/payload';
 import { useNarration } from '../ai/useNarration';
 import { AiText } from './AiText';
+import { AlertPrefs } from './AlertPrefs';
 import { EASE } from '../lib/ui';
 import type { Alert, Sensitivity } from '../engine/cueScore';
 import { Segmented } from './Segmented';
@@ -45,7 +46,7 @@ export function RadarCard({ a }: { a: Alert }) {
         <span className="num text-text-1">{etaLabel(a.etaSec)}</span>
       </div>
       <AiText text={text} ai={ai} className="mt-3 font-display text-xl leading-snug tracking-normal" />
-      <p className="mt-1 text-sm text-text-1">{alertReason(a)}</p>
+      <p className="mt-1 text-sm text-text-1"><span className="text-text-2">Why this cue: </span>{alertReason(a)}</p>
     </motion.li>
   );
 }
@@ -61,13 +62,14 @@ export function RadarFeed({ hideTitle = false }: { hideTitle?: boolean }) {
         {!hideTitle && <h2 className="font-display text-xl tracking-normal">Cue Radar</h2>}
         <Segmented id="sens" label="Alert sensitivity" options={SENS} value={sensitivity} onChange={setSensitivity} />
       </div>
+      <AlertPrefs />
       {fired.length === 0 ? (
         <div className="card text-sm text-text-2">
           <div className="mb-3 h-2 w-2/3 animate-pulse rounded-full bg-bg-2" />
           Radar is watching. Nothing worth your attention yet.
         </div>
       ) : (
-        <ul className="flex flex-col gap-3" aria-live="polite">
+        <ul className="flex flex-col gap-3">
           <AnimatePresence initial={false}>
             {fired.map((a) => <RadarCard key={`${a.atIndex}-${a.type}`} a={a} />)}
           </AnimatePresence>

@@ -14,6 +14,10 @@ import { BottomSheet } from '../components/BottomSheet';
 import { LockScreen } from '../components/LockScreen';
 import { CatchupReel } from '../components/CatchupReel';
 import { CoachMark } from '../components/CoachMark';
+import { LiveAnnouncer } from '../components/LiveAnnouncer';
+import { ShortcutsSheet } from '../components/ShortcutsSheet';
+import { Toast } from '../components/Toast';
+import { useShortcuts } from '../lib/useShortcuts';
 
 function Glow() {
   const t = useMatch((s) => s.states[Math.max(s.index, 0)]?.tension ?? 0);
@@ -54,10 +58,14 @@ export function Home() {
   const reel = useMatch((s) => s.reel);
   const desktop = useMediaQuery('(min-width: 1024px)');
   useEffect(() => { void load(); }, [load]);
+  useShortcuts(desktop);
 
   return (
     <MotionConfig reducedMotion="user">
       <Glow />
+      <LiveAnnouncer />
+      <Toast />
+      <ShortcutsSheet />
       <main className="relative z-10 mx-auto max-w-[1280px] px-4 pb-28 pt-8 lg:px-8">
         <Header />
         {status === 'error' ? (
