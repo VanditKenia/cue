@@ -34,7 +34,7 @@ export function StakesLine() {
         <KnowledgeToggle />
       </div>
       <div className="min-h-[3.5rem]" aria-live="polite">
-        <AiText text={text} ai={ai} className="font-display text-xl leading-snug tracking-tight" />
+        <AiText text={text} ai={ai} className="font-display text-xl leading-snug tracking-normal" />
       </div>
     </motion.section>
   );

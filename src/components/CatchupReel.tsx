@@ -95,7 +95,7 @@ function BallCard({ idx }: { idx: number }) {
     >
       <div className="num text-sm text-text-2">Over {b.over}.{b.isLegal ? b.ballInOver : b.ballInOver + 1}</div>
       <div className={`num mx-auto my-5 grid h-28 w-28 place-items-center rounded-full border text-[56px] ${c.cls}`}>{c.label}</div>
-      <p className="font-display text-xl leading-snug tracking-tight">{ballText(b)}</p>
+      <p className="font-display text-xl leading-snug tracking-normal">{ballText(b)}</p>
       <div className="num mt-4 text-text-1">{s.score}/{s.wickets}</div>
       <div className="mx-auto mt-4 h-1.5 w-40 overflow-hidden rounded-full bg-bg-2">
         <div className="h-full" style={{ width: `${s.tension * 100}%`, background: tensionColor(s.tension) }} />

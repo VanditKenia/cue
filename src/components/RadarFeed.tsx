@@ -44,7 +44,7 @@ export function RadarCard({ a }: { a: Alert }) {
         <span className="rounded-full bg-cue/15 px-2 py-0.5 tracking-wide text-cue">{a.type.replace('_', ' ')}</span>
         <span className="num text-text-1">{etaLabel(a.etaSec)}</span>
       </div>
-      <AiText text={text} ai={ai} className="mt-3 font-display text-xl leading-snug tracking-tight" />
+      <AiText text={text} ai={ai} className="mt-3 font-display text-xl leading-snug tracking-normal" />
       <p className="mt-1 text-sm text-text-1">{alertReason(a)}</p>
     </motion.li>
   );
@@ -58,7 +58,7 @@ export function RadarFeed({ hideTitle = false }: { hideTitle?: boolean }) {
   return (
     <section aria-label="Cue Radar" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        {!hideTitle && <h2 className="font-display text-xl tracking-tight">Cue Radar</h2>}
+        {!hideTitle && <h2 className="font-display text-xl tracking-normal">Cue Radar</h2>}
         <Segmented id="sens" label="Alert sensitivity" options={SENS} value={sensitivity} onChange={setSensitivity} />
       </div>
       {fired.length === 0 ? (

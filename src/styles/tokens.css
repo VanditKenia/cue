@@ -69,3 +69,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--flood); out
 @media (prefers-reduced-motion: reduce) {
   .animate-pulse { animation: none; }
 }
+
+/* Clash Display's space glyph is narrow; at body sizes it reads as run-together words. */
+.font-display { word-spacing: 0.14em; }
